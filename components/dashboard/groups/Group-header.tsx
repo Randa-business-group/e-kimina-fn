@@ -252,15 +252,15 @@ function GroupLoanConfigBanner({
               <p className="font-medium">
                 {state.config.allowExceedContribution ? "Yes" : "No"}
                 {state.config.allowExceedContribution &&
-                  state.config.maxLoanMultiplier != null && (
+                  state.config.exceedContributionAmount != null && (
                     <span className="text-text-muted">
                       {" "}
-                      (max {fmtPct(state.config.maxLoanMultiplier)}×)
+                      (+{fmtMoney(state.config.exceedContributionAmount, "RWF")})
                     </span>
                   )}
                 {state.config.allowExceedContribution &&
-                  state.config.maxLoanMultiplier == null && (
-                    <span className="text-text-muted"> (no cap)</span>
+                  state.config.exceedContributionAmount == null && (
+                    <span className="text-text-muted"> (set exceed amount)</span>
                   )}
               </p>
             </li>

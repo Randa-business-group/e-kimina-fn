@@ -44,7 +44,6 @@ function CornerWave() {
       <path d="M0 70 C 60 62, 110 30, 190 0 V70 Z" fill="#f8e2d2" />
       <path d="M70 70 C 110 64, 150 44, 190 26 V70 Z" fill="#f4d3bc" />
     </svg>
-  );
 }
 
 function Panel({
@@ -132,17 +131,6 @@ export default function DashboardPage() {
           <p className="flex h-11 items-center gap-3 rounded-(--radius) border border-border bg-card/70 px-4 text-[15px] font-medium text-text sm:h-12 sm:px-4 sm:text-base">
             <CalendarDays aria-hidden className="size-5 text-primary" />
             {new Date().toLocaleDateString(locale === "en" ? "en-GB" : `${locale}-RW`, {
-              weekday: "long",
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </p>
-        </div>
-
-        {q.isLoading ? (
-          <div className="flex items-center gap-2 py-10 text-sm text-text-muted">
-            <Loader2 className="size-4 animate-spin" /> {t("shell.loading")}
           </div>
         ) : q.isError || !d ? (
           <p className="py-8 text-sm text-destructive">{q.error?.message ?? t("home.loadError")}</p>
@@ -312,6 +300,100 @@ export default function DashboardPage() {
           </>
         )}
       </div>
+    </main>
+  );
+}
+
+function QuickAction({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <Link href={href} className="rounded-md border border-border px-3 py-3 text-text hover:bg-secondary/40">
+      <div className="mx-auto mb-1 flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+        {icon}
+      </div>
+      <p className="text-xs">{label}</p>
+    </Link>
+  );
+}
+
+function DonutChart({
+  items,
+  total,
+}: {
+  items: { label: string; value: number; color: string }[];
+  total: number;
+}) {
+  const radius = 52;
+  const stroke = 16;
+  const c = 2 * Math.PI * radius;
+
+  if (total <= 0) {
+    return (
+      <div className="flex size-[140px] items-center justify-center rounded-full border border-border text-xs text-text-muted">
+        No due
+      </div>
+    );
+  }
+
+  const chartItems = items.reduce(
+    (acc, item) => {
+      const len = Math.max(0, c * (item.value / total));
+      const offset = acc.length > 0 ? acc[acc.length - 1].offset + acc[acc.length - 1].len : 0;
+      acc.push({ ...item, len, offset });
+      return acc;
+    },
+    [] as { label: string; value: number; color: string; len: number; offset: number }[]
+  );
+
+  return (
+    <svg width="140" height="140" viewBox="0 0 140 140" className="-rotate-90">
+      <circle cx="70" cy="70" r={radius} fill="none" stroke="var(--color-border)" strokeWidth={stroke} />
+      {chartItems.map((d) => (
+        <circle
+          key={d.label}
+          cx="70"
+          cy="70"
+          r={radius}
+          fill="none"
+          stroke={d.color}
+          strokeWidth={stroke}
+          strokeDasharray={`${d.len} ${c - d.len}`}
+          strokeDashoffset={-d.offset}
+          strokeLinecap="butt"
+        />
+      ))}
+    </svg>
+  );
+}
+
+function BarChart({ items }: { items: { label: string; value: number }[] }) {
+  const top = Math.max(1, ...items.map((i) => i.value));
+  if (items.length === 0) {
+    return <p className="text-sm text-text-muted">No groups yet.</p>;
+  }
+  return (
+    <div className="space-y-2">
+      {items.slice(0, 5).map((item) => (
+        <div key={item.label} className="space-y-1">
+          <div className="flex items-center justify-between text-xs">
+            <span className="truncate text-text-muted">{item.label}</span>
+            <span className="font-medium text-text">{item.value.toLocaleString()}</span>
+          </div>
+          <div className="h-2 rounded-full bg-secondary">
+            <div
+              className="h-2 rounded-full bg-primary"
+              style={{ width: `${Math.max(6, (item.value / top) * 100)}%` }}
+            />
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

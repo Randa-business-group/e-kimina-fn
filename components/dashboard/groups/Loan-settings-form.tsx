@@ -142,31 +142,28 @@ export function LoanSettingsForm({
 
             {form.allowExceedContribution && (
               <div className="space-y-1.5 pl-0 sm:pl-2">
-                <Label htmlFor="ls-multiplier">
-                  Max loan multiplier{" "}
-                  <FieldInfo text="Maximum loan as a multiple of the member's contribution. E.g. 2× means they can borrow up to twice what they contributed." />
+                <Label htmlFor="ls-exceed-amount">
+                  Exceed amount{" "}
+                  <FieldInfo text="Fixed amount added on top of member contribution. Example: contribution 20,000 + exceed amount 10,000 = max loan 30,000." />
                 </Label>
                 <div className="relative max-w-50">
                   <Input
-                    id="ls-multiplier"
+                    id="ls-exceed-amount"
                     type="number"
                     min={0.01}
-                    max={999.99}
+                    max={999999999.99}
                     step={0.01}
-                    placeholder="e.g. 2.00"
-                    value={form.maxLoanMultiplier}
+                    placeholder="e.g. 10000"
+                    value={form.exceedContributionAmount}
                     onChange={(e) =>
-                      onChange("maxLoanMultiplier", e.target.value)
+                      onChange("exceedContributionAmount", e.target.value)
                     }
                     disabled={readOnly}
-                    className="border-border bg-secondary-2 pr-6"
+                    className="border-border bg-secondary-2"
                   />
-                  <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-text-muted">
-                    ×
-                  </span>
                 </div>
                 <p className="text-xs text-text-muted">
-                  Leave empty for no upper cap.
+                  Max loan = total contribution + exceed amount.
                 </p>
               </div>
             )}

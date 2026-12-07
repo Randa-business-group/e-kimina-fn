@@ -16,11 +16,15 @@ import { DepositModal } from "@/components/dashboard/groups/deposit-modal";
 import { HistoryTab } from "@/components/dashboard/transactions/history-tab";
 import { UpcomingTab } from "@/components/dashboard/transactions/upcoming-tab";
 import { useGroupQuery, useGroupsQuery } from "@/lib/query/groups-queries";
-import { useUserFinanceUpcomingQuery } from "@/lib/query/user-finance-queries";
+import {
+  useUserFinanceSummaryQuery,
+  useUserFinanceUpcomingQuery,
+} from "@/lib/query/user-finance-queries";
 import { formatCurrency } from "@/lib/transactions-utils";
 
 export default function TransactionsPageContent() {
   const groupsQuery = useGroupsQuery("mine");
+  const summaryQuery = useUserFinanceSummaryQuery();
   const upcomingQuery = useUserFinanceUpcomingQuery();
   const [chosenGroupId, setChosenGroupId] = useState("");
   const [payGroupId, setPayGroupId] = useState<string | null>(null);
@@ -34,6 +38,8 @@ export default function TransactionsPageContent() {
     return groups[0]?.id ?? "";
   }, [chosenGroupId, groups]);
   const payments = useMemo(() => upcomingQuery.data?.items ?? [], [upcomingQuery.data]);
+  const allBalances = summaryQuery.data?.groupBalances ?? [];
+  const totalSavings = allBalances.reduce((sum, row) => sum + row.totalContributed, 0);
   const filteredPayments = useMemo(
     () =>
       selectedGroupId
@@ -96,29 +102,6 @@ export default function TransactionsPageContent() {
             Deposit now
           </Button>
         </div>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-3">
-        <SummaryCard
-          icon={<Wallet className="size-4" />}
-          label="Total due"
-          value={formatCurrency(totalDue, currency)}
-          tone={overdueCount > 0 ? "danger" : "default"}
-          helper={`${filteredPayments.length} payment item${filteredPayments.length === 1 ? "" : "s"}`}
-        />
-        <SummaryCard
-          icon={<TriangleAlert className="size-4" />}
-          label="Overdue"
-          value={String(overdueCount)}
-          tone={overdueCount > 0 ? "danger" : "default"}
-          helper={overdueCount > 0 ? "Pay these first" : "Nothing overdue"}
-        />
-        <SummaryCard
-          icon={<CreditCard className="size-4" />}
-          label="Pending review"
-          value={String(pendingConfirmationCount)}
-          helper="Manual transfers waiting for confirmation"
-        />
       </div>
 
       <Tabs defaultValue="due">
