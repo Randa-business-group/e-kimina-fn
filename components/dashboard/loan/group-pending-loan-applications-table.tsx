@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { fmt, fmtDate } from "@/lib/loans-utils";
 import type { GroupLoanApplicationRow } from "@/lib/api/loans-api";
+import { ROLE, type Role } from "@/types/enum";
 type Props = {
   groupId: string;
   applications: GroupLoanApplicationRow[];
+  reviewerRole: Role;
   onApprove: (args: { groupId: string; applicationId: string }) => Promise<unknown>;
   onReject: (args: { groupId: string; applicationId: string; reason: string }) => Promise<unknown>;
   busyApplicationId: string | null;
@@ -17,6 +19,7 @@ type Props = {
 
 export function GroupPendingLoanApplicationsTable({
   groupId,
+  reviewerRole,
   applications,
   onApprove,
   onReject,
@@ -147,7 +150,11 @@ export function GroupPendingLoanApplicationsTable({
                       type="button"
                       size="sm"
                       className="h-8 gap-1 text-xs"
-                      disabled={busyApplicationId != null}
+                      disabled={
+                        busyApplicationId != null ||
+                        (reviewerRole === ROLE.GROUP_ADMIN && app.groupAdminApproved) ||
+                        (reviewerRole === ROLE.TREASURER && app.treasurerApproved)
+                      }
                       onClick={async () => {
                         try {
                           await onApprove({ groupId, applicationId: app.id });
@@ -159,7 +166,10 @@ export function GroupPendingLoanApplicationsTable({
                       {busyApplicationId === app.id ? (
                         <Loader2 className="size-3.5 animate-spin" />
                       ) : null}
-                      Approve
+                      {(reviewerRole === ROLE.GROUP_ADMIN && app.groupAdminApproved) ||
+                      (reviewerRole === ROLE.TREASURER && app.treasurerApproved)
+                        ? "Approved"
+                        : "Approve"}
                     </Button>
                     <Button
                       type="button"

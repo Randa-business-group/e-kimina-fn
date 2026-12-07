@@ -93,6 +93,22 @@
     @apply px-4 py-4 sm:px-5 sm:py-5 lg:px-8 lg:py-6;
   }
 
+  .landing-slide-up {
+    animation: landing-slide-up 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .landing-slide-down {
+    animation: landing-slide-down 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .landing-slide-left {
+    animation: landing-slide-left 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .landing-slide-right {
+    animation: landing-slide-right 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   .dark {
     --color-bg: #161616;
     --color-surface: #26262b;
@@ -118,8 +134,8 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
+  --font-heading: var(--font-brand);
+  --font-sans: var(--font-brand);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -229,12 +245,61 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@keyframes landing-slide-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes landing-slide-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -42px, 0) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes landing-slide-left {
+  from {
+    opacity: 0;
+    transform: translate3d(42px, 0, 0) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes landing-slide-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-42px, 0, 0) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-brand), sans-serif;
   }
   html {
     @apply font-sans;

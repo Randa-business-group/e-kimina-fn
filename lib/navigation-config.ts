@@ -8,6 +8,7 @@ import {
   HandCoins,
   TrendingUp,
   CardSimIcon,
+  ClipboardList,
 } from "lucide-react";
 import { ROLE } from "@/types/enum";
 import type { NavigationConfig } from "@/types/navigation";
@@ -71,6 +72,13 @@ export const navigationConfig: NavigationConfig = [
         href: "/dashboard/manual-payments",
         icon: CardSimIcon,
         roles: [ROLE.GROUP_ADMIN, ROLE.TREASURER],
+      },
+      {
+        id: "audit-logs",
+        label: "Audit Logs",
+        href: "/dashboard/audit-logs",
+        icon: ClipboardList,
+        roles: [ROLE.GROUP_ADMIN],
       },
       {
         id: "users",

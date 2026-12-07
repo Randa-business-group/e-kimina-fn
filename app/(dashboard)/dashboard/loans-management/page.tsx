@@ -181,6 +181,7 @@ export default function LoanManagementPage() {
           <LoanManagementContent
             groupId={groupId}
             groupName={groupQ.data.name}
+            reviewerRole={groupQ.data.myRole}
             currencyCode={memberLoansQ.data?.[0]?.currency}
             actionAppId={actionAppId}
             applicationsQ={applicationsQ}
@@ -225,6 +226,7 @@ export default function LoanManagementPage() {
 type MgmtContentProps = {
   groupId: string;
   groupName: string;
+  reviewerRole: Role;
   currencyCode?: string;
   actionAppId: string | null;
   applicationsQ: ReturnType<typeof useGroupLoanApplicationsQuery>;
@@ -236,6 +238,7 @@ type MgmtContentProps = {
 function LoanManagementContent({
   groupId,
   groupName,
+  reviewerRole,
   currencyCode,
   actionAppId,
   applicationsQ,
@@ -326,6 +329,7 @@ function LoanManagementContent({
               <div className="p-4">
                 <GroupPendingLoanApplicationsTable
                   groupId={groupId}
+                  reviewerRole={reviewerRole}
                   applications={apps}
                   busyApplicationId={actionAppId}
                   onApprove={onApprove}

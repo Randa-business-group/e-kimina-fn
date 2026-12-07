@@ -29,7 +29,7 @@ const DEFAULT_FORM: LoanConfigFormFieldValues = {
   interestRate: "",
   repaymentPeriodDays: "",
   allowExceedContribution: false,
-  maxLoanMultiplier: "",
+  exceedContributionAmount: "",
   allowPartialPayments: true,
   penaltyRate: "",
   gracePeriodDays: "0",

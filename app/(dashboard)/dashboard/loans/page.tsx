@@ -10,7 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
 import { DepositModal } from "@/components/dashboard/groups/deposit-modal";
+import { RequestLoanModal } from "@/components/dashboard/groups/request-loan-modal";
 import { UserLoansSummaryBar } from "@/components/dashboard/loan/user-loans-summary-bar";
 import { UserMemberLoanCard } from "@/components/dashboard/loan/user-member-loan-card";
 import { UserLoanApplicationsList } from "@/components/dashboard/loan/user-loan-applications-list";
@@ -26,8 +28,10 @@ export default function LoansPage() {
     groupId: string;
     memberLoanId: string;
   } | null>(null);
+  const [requestOpen, setRequestOpen] = useState(false);
 
   const groupForRepay = useGroupQuery(repay?.groupId ?? "", Boolean(repay));
+  const selectedGroupQ = useGroupQuery(selectedGroupId, Boolean(selectedGroupId));
   const availableGroups = groupsQuery.data ?? [];
   const applications = data?.applications ?? [];
   const memberLoans = data?.memberLoans ?? [];
@@ -96,6 +100,13 @@ export default function LoansPage() {
                 ))}
               </SelectContent>
             </Select>
+            <Button
+              type="button"
+              disabled={!selectedGroupId}
+              onClick={() => setRequestOpen(true)}
+            >
+              Request loan
+            </Button>
             {isRefetching && (
               <span className="flex items-center gap-1.5 text-xs text-text-muted">
                 <Loader2 className="size-3.5 animate-spin" />
@@ -168,6 +179,15 @@ export default function LoansPage() {
           groupDetailLoading={groupForRepay.isLoading}
           isVerified={groupForRepay.data?.isVerified === true}
           memberLoanId={repay.memberLoanId}
+        />
+      )}
+
+      {selectedGroupId && (
+        <RequestLoanModal
+          open={requestOpen}
+          onOpenChange={setRequestOpen}
+          groupId={selectedGroupId}
+          isVerified={selectedGroupQ.data?.isVerified === true}
         />
       )}
     </main>
