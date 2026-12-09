@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/ui/loading-skeleton";
 import { useEffect, useMemo, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -58,18 +59,14 @@ export default function LoansPage() {
     [filteredApplications, filteredMemberLoans],
   );
 
-  if (isLoading) {
-    return (
-      <main className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-text-muted" />
-      </main>
-    );
+  if (isLoading || groupsQuery.isLoading) {
+    return <PageSkeleton variant="list" />;
   }
 
   if (isError || !data) {
     return (
       <main className="pb-5 lg:pt-2">
-        <div className="container mx-auto max-w-4xl px-4">
+        <div className="w-full min-w-0">
           <p className="text-destructive">{error?.message ?? "Could not load loans."}</p>
         </div>
       </main>
@@ -78,10 +75,10 @@ export default function LoansPage() {
 
   return (
     <main className="pb-5 lg:pt-2">
-      <div className="container mx-auto max-w-4xl space-y-5 px-4">
+      <div className="w-full min-w-0 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">My loans</h1>
+            <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">My loans</h1>
             <p className="mt-1 text-sm text-text-muted">
               Applications, approvals, and repayments (including penalties) through the same
               payment methods as group deposits

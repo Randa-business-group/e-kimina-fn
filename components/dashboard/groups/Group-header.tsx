@@ -1,8 +1,10 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
-import { ArrowLeft, Banknote, HandCoins, Info, Loader2, Trash2 } from "lucide-react";
+import { ArrowLeft, Banknote, HandCoins, Info, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -87,7 +89,7 @@ export function GroupHeader({
             Groups
           </Link>
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">
+            <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">
               {name}
             </h1>
             {isVerified ? (
@@ -212,12 +214,7 @@ function GroupLoanConfigBanner({
         </p>
       )}
 
-      {state.isVerified && state.isLoading && (
-        <div className="flex items-center gap-2 text-sm text-text-muted">
-          <Loader2 className="size-4 animate-spin" />
-          Loading loan policy…
-        </div>
-      )}
+      {state.isVerified && state.isLoading && <ContentSkeleton variant="form" />}
 
       {state.isVerified && !state.isLoading && state.isError && (
         <p className="text-sm text-text-muted">
@@ -234,20 +231,20 @@ function GroupLoanConfigBanner({
 
       {state.isVerified && !state.isLoading && !state.isError && state.config != null && (
         <div className="min-h-0 flex-1 space-y-3 text-sm text-text">
-          <ul className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
-            <li>
+          <ItemGroup asChild><ul className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+            <Item asChild variant="plain"><li>
               <p className="text-xs text-text-muted">Interest</p>
               <p className="font-medium">
                 {fmtPct(state.config.interestRate)}% <span className="text-text-muted">/ period</span>
               </p>
-            </li>
-            <li>
+            </li></Item>
+            <Item asChild variant="plain"><li>
               <p className="text-xs text-text-muted">Repayment period</p>
               <p className="font-medium">
                 {state.config.repaymentPeriodDays} day{state.config.repaymentPeriodDays === 1 ? "" : "s"}
               </p>
-            </li>
-            <li>
+            </li></Item>
+            <Item asChild variant="plain"><li>
               <p className="text-xs text-text-muted">Exceeds contribution</p>
               <p className="font-medium">
                 {state.config.allowExceedContribution ? "Yes" : "No"}
@@ -263,28 +260,28 @@ function GroupLoanConfigBanner({
                     <span className="text-text-muted"> (set exceed amount)</span>
                   )}
               </p>
-            </li>
-            <li>
+            </li></Item>
+            <Item asChild variant="plain"><li>
               <p className="text-xs text-text-muted">Partial payments</p>
               <p className="font-medium">
                 {state.config.allowPartialPayments ? "Yes" : "No"}
               </p>
-            </li>
-            <li>
+            </li></Item>
+            <Item asChild variant="plain"><li>
               <p className="text-xs text-text-muted">Penalty (late)</p>
               <p className="font-medium">
                 {state.config.penaltyRate == null
                   ? "None"
                   : `${fmtPct(state.config.penaltyRate)}% / period`}
               </p>
-            </li>
-            <li>
+            </li></Item>
+            <Item asChild variant="plain"><li>
               <p className="text-xs text-text-muted">Grace period</p>
               <p className="font-medium">
                 {state.config.gracePeriodDays} day{state.config.gracePeriodDays === 1 ? "" : "s"}
               </p>
-            </li>
-          </ul>
+            </li></Item>
+          </ul></ItemGroup>
         </div>
       )}
     </div>
@@ -378,12 +375,7 @@ function GroupContributionConfigBanner({
         </p>
       )}
 
-      {state.isVerified && state.isLoading && (
-        <div className="flex items-center gap-2 text-sm text-text-muted">
-          <Loader2 className="size-4 animate-spin" />
-          Loading contribution rules…
-        </div>
-      )}
+      {state.isVerified && state.isLoading && <ContentSkeleton variant="form" />}
 
       {state.isVerified && !state.isLoading && state.isError && (
         <p className="text-sm text-text-muted">
@@ -412,57 +404,57 @@ function GroupContributionConfigBanner({
                 per {CONTRIBUTION_INTERVAL_LABELS[state.config.interval].toLowerCase()} cycle
               </span>
             </p>
-            <ul className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
-              <li>
+            <ItemGroup asChild><ul className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
+              <Item asChild variant="plain"><li>
                 <p className="text-xs text-text-muted">Interval</p>
                 <p className="font-medium">
                   {CONTRIBUTION_INTERVAL_LABELS[state.config.interval]}
                 </p>
-              </li>
-              <li>
+              </li></Item>
+              <Item asChild variant="plain"><li>
                 <p className="text-xs text-text-muted">Schedule starts</p>
                 <p className="font-medium">{fmtScheduleDate(state.config.startDate)}</p>
-              </li>
+              </li></Item>
               {(state.config.interval === "WEEKLY" ||
                 state.config.interval === "BIWEEKLY") &&
                 state.config.dayOfWeek != null && (
-                  <li>
+                  <Item asChild variant="plain"><li>
                     <p className="text-xs text-text-muted">Due day (week)</p>
                     <p className="font-medium">
                       {CONTRIBUTION_WEEKDAY_LABELS[state.config.dayOfWeek] ?? "—"}
                     </p>
-                  </li>
+                  </li></Item>
                 )}
               {state.config.interval === "MONTHLY" && state.config.dayOfMonth != null && (
-                <li>
+                <Item asChild variant="plain"><li>
                   <p className="text-xs text-text-muted">Due day (month)</p>
                   <p className="font-medium">
                     Day {state.config.dayOfMonth} of each month
                   </p>
-                </li>
+                </li></Item>
               )}
-              <li>
+              <Item asChild variant="plain"><li>
                 <p className="text-xs text-text-muted">Partial payments</p>
                 <p className="font-medium">
                   {state.config.allowPartialPayments ? "Allowed" : "Not allowed"}
                 </p>
-              </li>
-              <li>
+              </li></Item>
+              <Item asChild variant="plain"><li>
                 <p className="text-xs text-text-muted">Late penalty</p>
                 <p className="font-medium">
                   {state.config.latePenaltyRate == null
                     ? "None"
                     : `${fmtPct(state.config.latePenaltyRate)}% / period`}
                 </p>
-              </li>
-              <li className="sm:col-span-2">
+              </li></Item>
+              <Item asChild variant="plain"><li className="sm:col-span-2">
                 <p className="text-xs text-text-muted">Grace period</p>
                 <p className="font-medium">
                   {state.config.gracePeriodDays} day
                   {state.config.gracePeriodDays === 1 ? "" : "s"} after due date
                 </p>
-              </li>
-            </ul>
+              </li></Item>
+            </ul></ItemGroup>
           </div>
         )}
     </div>

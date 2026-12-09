@@ -1,5 +1,6 @@
 "use client";
 
+import { Item } from "@/components/ui/item";
 import { format, parseISO } from "date-fns";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -29,7 +30,7 @@ export function GroupListCard({ group: g, href, action, className }: GroupListCa
   );
 
   return (
-    <li
+    <Item asChild variant="plain"><li
       className={cn(
         "rounded-[var(--radius)] border border-border bg-secondary p-4 shadow-[var(--shadow-md)] transition-shadow duration-[var(--transition)] hover:shadow-md",
         className,
@@ -64,6 +65,6 @@ export function GroupListCard({ group: g, href, action, className }: GroupListCa
           <div className="flex shrink-0 flex-col items-end justify-start gap-2">{action}</div>
         ) : null}
       </div>
-    </li>
+    </li></Item>
   );
 }

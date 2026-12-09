@@ -1,8 +1,8 @@
 "use client";
 
+import { ContentSkeleton, PageSkeleton } from "@/components/ui/loading-skeleton";
 import { useMemo, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
@@ -82,17 +82,13 @@ export default function LoanManagementPage() {
   const rejectM = useRejectLoanApplicationMutation();
 
   if (groupsQ.isLoading) {
-    return (
-      <main className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-text-muted" />
-      </main>
-    );
+    return <PageSkeleton variant="table" />;
   }
 
   if (groupsQ.isError || !groupsQ.data) {
     return (
       <main className="pb-5 lg:pt-2">
-        <div className="container mx-auto max-w-6xl px-4">
+        <div className="w-full min-w-0">
           <p className="text-destructive">
             {groupsQ.error?.message ?? "Could not load your groups."}
           </p>
@@ -104,7 +100,7 @@ export default function LoanManagementPage() {
   if (groupsQ.data.length === 0) {
     return (
       <main className="pb-5 lg:pt-2">
-        <div className="container mx-auto max-w-6xl px-4 text-text-muted">
+        <div className="w-full min-w-0 text-text-muted">
           Join a group first to use loan management.
         </div>
       </main>
@@ -114,7 +110,7 @@ export default function LoanManagementPage() {
   if (manageableGroups.length === 0) {
     return (
       <main className="pb-5 lg:pt-2">
-        <div className="container mx-auto max-w-6xl px-4 text-text-muted">
+        <div className="w-full min-w-0 text-text-muted">
           You are in groups, but only members with role <span className="font-medium text-text">GROUP_ADMIN</span> or <span className="font-medium text-text">TREASURER</span> can manage loans.
         </div>
       </main>
@@ -123,10 +119,10 @@ export default function LoanManagementPage() {
 
   return (
     <main className="pb-5 lg:pt-2">
-      <div className="container mx-auto max-w-6xl space-y-5 px-4">
+      <div className="w-full min-w-0 space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">Loan management</h1>
+            <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">Loan management</h1>
             <p className="mt-1 text-sm text-text-muted">
               Approve or reject applications (group admin and treasurer must both approve
               before a loan is disbursed) and track member loans, penalties, and overdue
@@ -158,12 +154,7 @@ export default function LoanManagementPage() {
           </div>
         </div>
 
-        {groupQ.isLoading && (
-          <div className="flex items-center gap-2 text-text-muted">
-            <Loader2 className="size-4 animate-spin" />
-            Loading group access…
-          </div>
-        )}
+        {groupQ.isLoading && <ContentSkeleton variant="table" />}
 
         {groupQ.isError && (
           <p className="text-destructive">{groupQ.error?.message}</p>
@@ -312,12 +303,7 @@ function LoanManagementContent({
         </TabsList>
 
         <TabsContent value="pending" className="space-y-4">
-          {applicationsQ.isLoading || memberLoansQ.isLoading ? (
-            <div className="flex items-center justify-center py-8 text-text-muted">
-              <Loader2 className="me-2 size-5 animate-spin" />
-              Loading…
-            </div>
-          ) : (
+          {applicationsQ.isLoading || memberLoansQ.isLoading ? <ContentSkeleton variant="table" /> : (
             <div className="rounded-(--radius) border border-border bg-bg">
               <div className="border-b border-border px-4 py-3">
                 <h2 className="font-semibold text-text">{groupName}</h2>
@@ -341,11 +327,7 @@ function LoanManagementContent({
         </TabsContent>
 
         <TabsContent value="loans" className="space-y-4">
-          {memberLoansQ.isLoading ? (
-            <div className="flex justify-center py-8 text-text-muted">
-              <Loader2 className="size-6 animate-spin" />
-            </div>
-          ) : loans.length === 0 ? (
+          {memberLoansQ.isLoading ? <ContentSkeleton variant="table" /> : loans.length === 0 ? (
             <p className="text-center text-text-muted">No member loans in this group.</p>
           ) : (
             <div className="space-y-2">

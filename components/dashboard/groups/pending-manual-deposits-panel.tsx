@@ -1,5 +1,7 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useState } from "react";
 import { ExternalLink, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -82,12 +84,7 @@ export function PendingManualDepositsPanel({ groupId }: PendingManualDepositsPan
   };
 
   if (query.isLoading) {
-    return (
-      <div className="flex items-center gap-2 rounded-(--radius) border border-border bg-secondary/40 px-4 py-3 text-sm text-text-muted">
-        <Loader2 className="size-4 animate-spin" />
-        Loading payment reviews…
-      </div>
-    );
+    return <ContentSkeleton variant="list" />;
   }
   if (query.isError) {
     return (
@@ -108,9 +105,9 @@ export function PendingManualDepositsPanel({ groupId }: PendingManualDepositsPan
         then confirm or reject; nobody can review their own payment. MTN MoMo payments are confirmed by
         MTN and do not appear here. Reject can include an optional message to the member.
       </p>
-      <ul className="mt-3 space-y-2">
+      <ItemGroup asChild><ul className="mt-3 space-y-2">
         {list.map((d) => (
-          <li
+          <Item asChild variant="plain" key={d.id}><li
             key={d.id}
             className="flex flex-col gap-2 rounded-md border border-border bg-secondary/50 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between"
           >
@@ -161,9 +158,9 @@ export function PendingManualDepositsPanel({ groupId }: PendingManualDepositsPan
                 </>
               )}
             </div>
-          </li>
+          </li></Item>
         ))}
-      </ul>
+      </ul></ItemGroup>
 
       <Dialog open={openId != null} onOpenChange={(o) => !o && setOpenId(null)}>
         <DialogContent className="max-w-lg border-border bg-bg">

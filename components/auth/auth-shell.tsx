@@ -1,3 +1,4 @@
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight, CircleAlert, Eye, EyeOff, Loader2, type LucideIcon } from "lucide-react";
 import { DesktopArt, MobileArt } from "@/components/auth/login-art";
@@ -61,12 +62,12 @@ export function AuthShell({ icon: Icon, title, subtitle, description, steps = 3,
             <h1
               className={cn(
                 display,
-                "mt-[3px] text-[34px] font-semibold leading-[37px] tracking-[-0.01em] lg:mt-1 lg:text-[58px] lg:leading-[64px]",
+                "mt-[3px] text-[34px] font-bold leading-[37px] tracking-[-0.01em] lg:mt-1 lg:text-[58px] lg:leading-[64px]",
               )}
             >
               {title}
             </h1>
-            <p className="mt-[11px] text-[11.5px] font-medium uppercase leading-[15px] tracking-[0.3em] text-bark lg:mt-[13px] lg:text-[15px] lg:leading-5">
+            <p className="mt-[11px] text-[11.5px] font-medium uppercase leading-[15px] tracking-wide text-bark lg:mt-[13px] lg:text-[15px] lg:leading-5">
               {subtitle}
             </p>
             {steps > 1 ? (
@@ -168,7 +169,7 @@ export function AuthButton({ busy, children, className, type = "submit", ...prop
       type={type}
       aria-busy={busy || undefined}
       className={cn(
-        "group mt-1.5 flex h-[50px] w-full items-center justify-center gap-3.5 rounded-[8px] bg-clay pl-[0.2em] text-[15px] font-semibold uppercase tracking-[0.2em] text-white transition hover:bg-clay-deep",
+        "group mt-1.5 flex h-[50px] w-full items-center justify-center gap-3.5 rounded-[8px] bg-clay pl-[0.2em] text-[15px] font-semibold uppercase tracking-wide text-white transition hover:bg-clay-deep",
         "focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-clay/30 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:bg-clay",
         "lg:mt-2.5 lg:h-[63px] lg:gap-5 lg:rounded-[10px] lg:text-xl",
         className,
@@ -207,10 +208,5 @@ export function AuthFooter({ children }: { children: ReactNode }) {
 }
 
 export function AuthLoading() {
-  return (
-    <div role="status" className="flex justify-center py-10 text-clay">
-      <Loader2 aria-hidden className="size-7 animate-spin" />
-      <span className="sr-only">Loading…</span>
-    </div>
-  );
+  return <ContentSkeleton variant="form" rows={3} className="[&_.grid]:grid-cols-1" />;
 }

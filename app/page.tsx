@@ -11,6 +11,8 @@ import LandingFooter from "@/components/landing-page/footer";
 import NavBar from "@/components/landing-page/nav-bar";
 import { cn } from "@/lib/utils";
 import HowItWorks from "@/components/landing-page/how-it-works";
+import FrequentlyAskedQuestions from "@/components/landing-page/faq";
+import CallToAction from "@/components/landing-page/call-to-action";
 
 const LANDING_THEME_STORAGE_KEY = "landing-theme";
 const LANDING_LANGUAGE_STORAGE_KEY = "landing-language";
@@ -65,6 +67,8 @@ export default function Home() {
       <NavBar dark={dark} setDark={setDark} lang={lang} setLang={setLang} />
       <HeroSection dark={dark} lang={lang} />
       <HowItWorks dark={dark} lang={lang} />
+      <FrequentlyAskedQuestions lang={lang} />
+      <CallToAction lang={lang} />
       <LandingFooter dark={dark} lang={lang} />
     </main>
   );

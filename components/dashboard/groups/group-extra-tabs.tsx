@@ -1,8 +1,11 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarPlus, ClipboardCheck, Download, Loader2, LogOut, MailPlus, Trash2 } from "lucide-react";
+import { CalendarPlus, ClipboardCheck, Download, LogOut, MailPlus, Trash2 } from "lucide-react";
+import { DatePicker } from "@/components/ui/date-picker";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -25,7 +28,7 @@ function Empty({ text }: { text: string }) {
 }
 
 function Busy() {
-  return <Loader2 className="my-6 size-4 animate-spin text-text-muted" />;
+  return <ContentSkeleton variant="list" />;
 }
 
 function useAct(keys: unknown[][], done?: () => void) {
@@ -291,9 +294,9 @@ export function GroupLoansTab({ groupId, isLeader }: { groupId: string; isLeader
         {!rows.length ? (
           <Empty text={t("loans.none")} />
         ) : (
-          <ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
+          <ItemGroup asChild><ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
             {rows.map((l) => (
-              <li key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+              <Item asChild variant="plain" key={l.id}><li key={l.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                 <div>
                   <p className="text-text">
                     {money(l.principal)} · {l.status.toLowerCase()}
@@ -305,9 +308,9 @@ export function GroupLoansTab({ groupId, isLeader }: { groupId: string; isLeader
                 <Button size="sm" variant="outline" onClick={() => pdf(l.id)}>
                   <Download /> {t("loans.statement")}
                 </Button>
-              </li>
+              </li></Item>
             ))}
-          </ul>
+          </ul></ItemGroup>
         )}
       </div>
     );
@@ -323,9 +326,9 @@ export function GroupLoansTab({ groupId, isLeader }: { groupId: string; isLeader
         ) : !pending.length ? (
           <Empty text={t("group.empty")} />
         ) : (
-          <ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
+          <ItemGroup asChild><ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
             {pending.map((a) => (
-              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+              <Item asChild variant="plain" key={a.id}><li key={a.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                 <div>
                   <p className="text-text">
                     {a.userName} · {money(a.requestedAmount, a.currency)}
@@ -336,9 +339,9 @@ export function GroupLoansTab({ groupId, isLeader }: { groupId: string; isLeader
                     {a.waitingOn ? ` · ${t("loans.waitingOn", { who: a.waitingOn })}` : ""}
                   </p>
                 </div>
-              </li>
+              </li></Item>
             ))}
-          </ul>
+          </ul></ItemGroup>
         )}
         <p className="text-xs text-text-muted">
           Approve or reject from <a className="text-primary underline" href="/dashboard/loans-management">Loans management</a>.
@@ -430,7 +433,7 @@ export function MeetingsTab({ groupId, isLeader }: { groupId: string; isLeader: 
   const past = list.filter((m) => !upcoming.includes(m));
 
   const card = (m: Meeting) => (
-    <li key={m.id} className="space-y-1 px-4 py-3 text-sm">
+    <Item asChild variant="plain" key={m.id}><li key={m.id} className="space-y-1 px-4 py-3 text-sm">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="font-medium text-text">{m.title}</p>
@@ -479,7 +482,7 @@ export function MeetingsTab({ groupId, isLeader }: { groupId: string; isLeader: 
       {m.status === "HELD" ? (
         <p className="text-xs text-text-muted">{ATT.map((s) => `${t(attLabel(s))}: ${m.counts[s] ?? 0}`).join(" · ")}</p>
       ) : null}
-    </li>
+    </li></Item>
   );
 
   return (
@@ -495,11 +498,11 @@ export function MeetingsTab({ groupId, isLeader }: { groupId: string; isLeader: 
         <>
           <section className="space-y-2">
             <h3 className="text-sm font-semibold text-text">{t("meet.upcoming")}</h3>
-            {upcoming.length ? <ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">{upcoming.map(card)}</ul> : <Empty text={t("group.empty")} />}
+            {upcoming.length ? <ItemGroup asChild><ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">{upcoming.map(card)}</ul></ItemGroup> : <Empty text={t("group.empty")} />}
           </section>
           <section className="space-y-2">
             <h3 className="text-sm font-semibold text-text">{t("meet.past")}</h3>
-            {past.length ? <ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">{past.map(card)}</ul> : <Empty text={t("group.empty")} />}
+            {past.length ? <ItemGroup asChild><ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">{past.map(card)}</ul></ItemGroup> : <Empty text={t("group.empty")} />}
           </section>
         </>
       )}
@@ -511,7 +514,7 @@ export function MeetingsTab({ groupId, isLeader }: { groupId: string; isLeader: 
           </DialogHeader>
           <div className="grid gap-3">
             <Input placeholder={t("meet.title")} value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-            <Input type="datetime-local" value={form.when} onChange={(e) => setForm({ ...form, when: e.target.value })} aria-label={t("meet.when")} />
+            <DatePicker includeTime clearable={false} value={form.when} onValueChange={(value) => setForm({ ...form, when: value })} aria-label={t("meet.when")} />
             <Input placeholder={t("meet.where")} value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} />
             <Textarea rows={3} placeholder={t("meet.agenda")} value={form.agenda} onChange={(e) => setForm({ ...form, agenda: e.target.value })} />
           </div>
@@ -544,11 +547,11 @@ export function MeetingsTab({ groupId, isLeader }: { groupId: string; isLeader: 
             <DialogTitle>{t("meet.attendance")}</DialogTitle>
             <DialogDescription>{att?.title}</DialogDescription>
           </DialogHeader>
-          <ul className="divide-y divide-border">
+          <ItemGroup asChild><ul className="divide-y divide-border">
             {(members.data ?? [])
               .filter((m) => m.membershipStatus === "ACTIVE")
               .map((m) => (
-                <li key={m.userId} className="flex items-center justify-between gap-2 py-2 text-sm">
+                <Item asChild variant="plain" key={m.userId}><li key={m.userId} className="flex items-center justify-between gap-2 py-2 text-sm">
                   <span className="text-text">{m.fullName}</span>
                   <Select value={marks[m.userId] ?? ""} onValueChange={(v) => setMarks({ ...marks, [m.userId]: v })}>
                     <SelectTrigger className="h-8 w-36 border-border bg-bg">
@@ -562,9 +565,9 @@ export function MeetingsTab({ groupId, isLeader }: { groupId: string; isLeader: 
                       ))}
                     </SelectContent>
                   </Select>
-                </li>
+                </li></Item>
               ))}
-          </ul>
+          </ul></ItemGroup>
           <DialogFooter>
             <Button
               disabled={!Object.keys(marks).length || act.isPending}
@@ -615,9 +618,9 @@ export function InvitationsTab({ groupId }: { groupId: string }) {
   if (inv.isLoading) return <Busy />;
   if (!inv.data?.length) return <Empty text={t("inv.none")} />;
   return (
-    <ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
+    <ItemGroup asChild><ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
       {inv.data.map((i) => (
-        <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+        <Item asChild variant="plain" key={i.id}><li key={i.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
           <div>
             <p className="text-text">{i.email}</p>
             <p className="text-xs text-text-muted">
@@ -633,9 +636,9 @@ export function InvitationsTab({ groupId }: { groupId: string }) {
               <Trash2 /> {t("inv.revoke")}
             </Button>
           </div>
-        </li>
+        </li></Item>
       ))}
-    </ul>
+    </ul></ItemGroup>
   );
 }
 
@@ -725,9 +728,9 @@ export function LeaveTab({ groupId, isLeader, myUserId }: { groupId: string; isL
           {!others.length ? (
             <Empty text={t("group.empty")} />
           ) : (
-            <ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
+            <ItemGroup asChild><ul className="divide-y divide-border rounded-(--radius) border border-border bg-bg">
               {others.map((e) => (
-                <li key={e.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+                <Item asChild variant="plain" key={e.id}><li key={e.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
                   <div>
                     <p className="text-text">
                       {e.fullName} · {t("leave.refund")} {money(e.figures.refundAmount)}
@@ -749,9 +752,9 @@ export function LeaveTab({ groupId, isLeader, myUserId }: { groupId: string; isL
                       {t("leave.reject")}
                     </Button>
                   </div>
-                </li>
+                </li></Item>
               ))}
-            </ul>
+            </ul></ItemGroup>
           )}
         </section>
       ) : null}

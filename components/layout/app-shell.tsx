@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { GroupRemovalBanners } from "@/components/dashboard/group-removal-banners";
 import { AppSidebar } from "@/components/layout/app-sidebar";
+import { AppShellSkeleton } from "@/components/ui/loading-skeleton";
 import { ImpersonationBanner } from "@/components/layout/impersonation-banner";
 import { RouteGuard } from "@/components/layout/route-guard";
 import { DashboardTopBar } from "@/components/layout/dashboard-top-bar";
-import { ContentArt } from "@/components/layout/shell-art";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useClientMounted } from "@/lib/auth/use-client-mounted";
 import { useMediaQuery } from "@/lib/hooks/use-media-query";
@@ -55,11 +55,7 @@ export function AppShell({ children }: AppShellProps) {
   }, [mounted, isLoading, isAuthenticated, router]);
 
   if (!mounted || isLoading) {
-    return (
-      <div className="bg-background flex min-h-screen items-center justify-center text-text">
-        <p className="text-sm text-text-muted">Loading…</p>
-      </div>
-    );
+    return <AppShellSkeleton />;
   }
 
   if (!isAuthenticated) {
@@ -81,7 +77,6 @@ export function AppShell({ children }: AppShellProps) {
         onMobileClose={() => setMobileNavOpen(false)}
       />
       <div className="relative isolate flex min-h-0 min-w-0 flex-1 flex-col">
-        <ContentArt />
         <ImpersonationBanner />
         <DashboardTopBar onOpenMobileNav={() => setMobileNavOpen(true)} />
         <main className="relative min-h-0 flex-1 overflow-auto overscroll-y-contain p-page">

@@ -1,5 +1,7 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Copy, KeyRound, Laptop, Loader2, LogOut, ShieldCheck, Smartphone } from "lucide-react";
@@ -85,7 +87,7 @@ function TwoStep() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  if (sec.isLoading) return <Loader2 className="size-4 animate-spin text-text-muted" />;
+  if (sec.isLoading) return <ContentSkeleton variant="form" />;
   if (!sec.data) return <p className="text-sm text-destructive">{sec.error?.message}</p>;
   const s = sec.data;
 
@@ -296,12 +298,10 @@ function Sessions() {
   });
   return (
     <Card title="Where you are signed in" icon={<Laptop className="size-4" />}>
-      {list.isLoading ? (
-        <Loader2 className="size-4 animate-spin text-text-muted" />
-      ) : (
-        <ul className="divide-y divide-border rounded-md border border-border">
+      {list.isLoading ? <ContentSkeleton variant="form" /> : (
+        <ItemGroup asChild><ul className="divide-y divide-border rounded-md border border-border">
           {(list.data ?? []).map((s) => (
-            <li key={s.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
+            <Item asChild variant="plain" key={s.id}><li key={s.id} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
               <div className="min-w-0">
                 <p className="text-text">
                   {device(s.userAgent)}
@@ -317,9 +317,9 @@ function Sessions() {
                   Sign out
                 </Button>
               ) : null}
-            </li>
+            </li></Item>
           ))}
-        </ul>
+        </ul></ItemGroup>
       )}
       <Button size="sm" variant="outline" disabled={all.isPending} onClick={() => all.mutate()}>
         <LogOut /> Sign out everywhere

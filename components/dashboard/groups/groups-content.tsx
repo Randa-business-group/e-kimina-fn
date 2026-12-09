@@ -1,5 +1,7 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { ItemGroup } from "@/components/ui/item";
 import { useMemo, useState } from "react";
 import { Loader2, Plus, Search, UserPlus, Users } from "lucide-react";
 import { toast } from "sonner";
@@ -188,16 +190,7 @@ export function GroupsContent() {
             </div>
           </div>
 
-          {mineQuery.isLoading ? (
-            <ul className="space-y-3">
-              {[1, 2].map((i) => (
-                <li
-                  key={i}
-                  className="h-28 animate-pulse rounded-[var(--radius)] border border-border bg-secondary/60"
-                />
-              ))}
-            </ul>
-          ) : null}
+          {mineQuery.isLoading ? <ContentSkeleton variant="list" /> : null}
 
           {mineQuery.isError ? (
             <ErrorPanel message={mineQuery.error?.message} onRetry={() => mineQuery.refetch()} />
@@ -219,7 +212,7 @@ export function GroupsContent() {
           ) : null}
 
           {!mineQuery.isLoading && mineFiltered.length > 0 ? (
-            <ul className="space-y-3">
+            <ItemGroup asChild><ul className="space-y-3">
               {mineFiltered.map((g) => {
                 const role = roleInGroup(g.id, memberships);
                 const isGroupAdmin = role === ROLE.GROUP_ADMIN;
@@ -251,7 +244,7 @@ export function GroupsContent() {
                   />
                 );
               })}
-            </ul>
+            </ul></ItemGroup>
           ) : null}
         </TabsContent>
 
@@ -260,16 +253,7 @@ export function GroupsContent() {
             Public groups created by others. Join as a member when there is capacity.
           </p>
 
-          {isLoading ? (
-            <ul className="space-y-3">
-              {[1, 2, 3].map((i) => (
-                <li
-                  key={i}
-                  className="h-28 animate-pulse rounded-[var(--radius)] border border-border bg-secondary/60"
-                />
-              ))}
-            </ul>
-          ) : null}
+          {isLoading ? <ContentSkeleton variant="list" /> : null}
 
           {isError ? <ErrorPanel message={error?.message} onRetry={() => refetch()} /> : null}
 
@@ -281,7 +265,7 @@ export function GroupsContent() {
           ) : null}
 
           {!isLoading && discoverQuery.data && discoverQuery.data.length > 0 ? (
-            <ul className="space-y-3">
+            <ItemGroup asChild><ul className="space-y-3">
               {discoverQuery.data.map((g) => {
                 const member = isUserMember(g, user?.id, memberships);
                 const full = (g.memberCount ?? 0) >= g.maxMembers;
@@ -314,7 +298,7 @@ export function GroupsContent() {
                   />
                 );
               })}
-            </ul>
+            </ul></ItemGroup>
           ) : null}
         </TabsContent>
       </Tabs>

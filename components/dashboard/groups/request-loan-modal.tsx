@@ -1,5 +1,6 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -93,11 +94,7 @@ export function RequestLoanModal({
             <p className="text-sm text-text-muted">Loans are available after verification.</p>
           )}
 
-          {isVerified && preview.isLoading && (
-            <div className="flex justify-center py-6 text-text-muted">
-              <Loader2 className="size-5 animate-spin" />
-            </div>
-          )}
+          {isVerified && preview.isLoading && <ContentSkeleton variant="form" />}
 
           {isVerified && preview.isError && (
             <p className="text-sm text-text-muted">

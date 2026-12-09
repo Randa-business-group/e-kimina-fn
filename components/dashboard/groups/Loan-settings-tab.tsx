@@ -1,7 +1,7 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { getApiErrorMessage } from "@/lib/api/error-utils";
 import {
@@ -51,12 +51,7 @@ export function LoanSettingsTab({
   }
 
   if (loanQuery.isLoading) {
-    return (
-      <div className="flex min-h-[30vh] items-center justify-center gap-2 text-text-muted">
-        <Loader2 className="size-5 animate-spin" />
-        Loading loan settings...
-      </div>
-    );
+    return <ContentSkeleton variant="form" />;
   }
 
   if (loanQuery.isError) {

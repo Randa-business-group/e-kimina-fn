@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageSkeleton } from "@/components/ui/loading-skeleton";
 import { Button } from "@/components/ui/button";
 import { DepositModal } from "@/components/dashboard/groups/deposit-modal";
 import { HistoryTab } from "@/components/dashboard/transactions/history-tab";
@@ -65,11 +66,13 @@ export default function TransactionsPageContent() {
   );
   const currency = filteredPayments[0]?.currency ?? "RWF";
 
+  if (groupsQuery.isLoading) return <PageSkeleton variant="list" />;
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">
+          <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">
             Deposits
           </h1>
           <p className="mt-1 text-sm text-text-muted">

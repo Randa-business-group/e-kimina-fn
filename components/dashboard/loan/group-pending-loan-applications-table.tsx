@@ -1,5 +1,6 @@
 "use client";
 
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
@@ -66,8 +67,8 @@ export function GroupPendingLoanApplicationsTable({
               </td>
               <td className="px-4 py-3 text-text-muted">{fmtDate(app.createdAt)}</td>
               <td className="px-4 py-3 text-xs text-text">
-                <ul className="space-y-0.5 text-text-muted">
-                  <li>
+                <ItemGroup asChild><ul className="space-y-0.5 text-text-muted">
+                  <Item asChild variant="plain"><li>
                     Admin:{" "}
                     {app.groupAdminApproved
                       ? "✓"
@@ -75,8 +76,8 @@ export function GroupPendingLoanApplicationsTable({
                     {app.groupAdminApprovedByName
                       ? `(${app.groupAdminApprovedByName})`
                       : ""}
-                  </li>
-                  <li>
+                  </li></Item>
+                  <Item asChild variant="plain"><li>
                     Treasurer:{" "}
                     {app.treasurerApproved
                       ? "✓"
@@ -84,13 +85,13 @@ export function GroupPendingLoanApplicationsTable({
                     {app.treasurerApprovedByName
                       ? `(${app.treasurerApprovedByName})`
                       : ""}
-                  </li>
+                  </li></Item>
                   {app.waitingOn && (
-                    <li className="text-warning">
+                    <Item asChild variant="plain"><li className="text-warning">
                       Awaiting: {app.waitingOn.replace(/_/g, " ")}
-                    </li>
+                    </li></Item>
                   )}
-                </ul>
+                </ul></ItemGroup>
               </td>
               <td className="px-4 py-3">
                 {rejectingId === app.id ? (

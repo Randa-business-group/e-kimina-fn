@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Lock, Mail, User, UserPlus } from "lucide-react";
 import {
   AuthAlert,
   AuthButton,
@@ -13,10 +12,11 @@ import {
   AuthFooter,
   AuthLoading,
   AuthShell,
+  GoogleAuthOption,
   PasswordToggle,
   authFormClass,
   authLinkClass,
-} from "@/components/auth/auth-shell";
+} from "@/components/auth/minimal-auth";
 import { getApiErrorMessage } from "@/lib/api/error-utils";
 import { fetchTreasurerInvitationPreview } from "@/lib/api/auth-api";
 import { toast } from "sonner";
@@ -39,7 +39,7 @@ function toRegisterRequest(
   const base: RegisterRequest = {
     email: values.email.trim().toLowerCase(),
     password: values.password,
-    fullName: `${values.firstName.trim()} ${values.lastName.trim()}`.trim(),
+    fullName: values.fullName.trim(),
   };
   if (invitationToken) {
     return { ...base, invitationToken };
@@ -49,7 +49,7 @@ function toRegisterRequest(
 
 function RegisterShell({ children }: { children: React.ReactNode }) {
   return (
-    <AuthShell icon={UserPlus} title="Get Started" subtitle="Create your account" steps={FLOW_STEPS} step={0}>
+    <AuthShell title="Create your account" subtitle="Start saving and growing together." steps={FLOW_STEPS} step={0}>
       {children}
     </AuthShell>
   );
@@ -68,8 +68,7 @@ function RegisterPageContent() {
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerFormSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
+      fullName: "",
       email: "",
       password: "",
     },
@@ -137,36 +136,23 @@ function RegisterPageContent() {
 
   return (
     <RegisterShell>
+      <GoogleAuthOption action="sign-up" />
       <form onSubmit={onSubmit} className={authFormClass}>
         {errors.root?.message ? <AuthAlert>{errors.root.message}</AuthAlert> : null}
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-4">
-          <AuthField
-            id="firstName"
-            label="First name"
-            icon={<User />}
-            type="text"
-            autoComplete="given-name"
-            placeholder="First name"
-            error={errors.firstName?.message}
-            {...form.register("firstName")}
-          />
-          <AuthField
-            id="lastName"
-            label="Last name"
-            icon={<User />}
-            type="text"
-            autoComplete="family-name"
-            placeholder="Last name"
-            error={errors.lastName?.message}
-            {...form.register("lastName")}
-          />
-        </div>
+        <AuthField
+          id="fullName"
+          label="Full name"
+          type="text"
+          autoComplete="name"
+          placeholder="Full name"
+          error={errors.fullName?.message}
+          {...form.register("fullName")}
+        />
 
         <AuthField
           id="email"
           label="Email"
-          icon={<Mail />}
           type="email"
           autoComplete="email"
           placeholder={loadingInvite ? "Loading invitation…" : "Email address"}
@@ -179,10 +165,9 @@ function RegisterPageContent() {
         <AuthField
           id="password"
           label="Password"
-          icon={<Lock />}
           type={showPassword ? "text" : "password"}
           autoComplete="new-password"
-          placeholder="Password"
+          placeholder="Create a password"
           error={errors.password?.message}
           hint="Must be at least 8 characters."
           trailing={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
@@ -193,7 +178,7 @@ function RegisterPageContent() {
           disabled={registerMutation.isPending || loadingInvite}
           busy={registerMutation.isPending}
         >
-          {registerMutation.isPending ? "Creating account…" : "Sign up"}
+          {registerMutation.isPending ? "Creating account…" : "Create account"}
         </AuthButton>
 
         <AuthFooter>

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/ui/loading-skeleton";
 import { AnnouncementsPanel } from "@/components/notifications/announcements-panel";
 import { CashBookTab, MatrixTab } from "@/components/reports/reports-page";
 import { FinesTab, GroupLoansTab, InvitationsTab, LeaveTab, MeetingsTab } from "@/components/dashboard/groups/group-extra-tabs";
@@ -7,7 +8,6 @@ import { useT } from "@/lib/i18n/i18n-context";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -177,12 +177,7 @@ export function GroupDetailContent({ groupId }: GroupDetailContentProps) {
   };
 
   if (groupQuery.isLoading) {
-    return (
-      <div className="flex min-h-[40vh] items-center justify-center gap-2 text-text-muted">
-        <Loader2 className="size-5 animate-spin" />
-        Loading group…
-      </div>
-    );
+    return <PageSkeleton variant="detail" />;
   }
 
   if (groupQuery.isError) {

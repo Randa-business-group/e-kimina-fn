@@ -34,17 +34,15 @@ export default function NavBar({ dark, setDark, lang, setLang }: NavBarProps) {
   return (
     <nav className="fixed inset-x-0 top-0 z-200 border-b border-border bg-background/80 backdrop-blur-[18px]">
       <div className="mx-auto flex h-17 w-full max-w-7xl items-center gap-8 px-5 sm:px-6 lg:px-10">
-        <div className="flex items-center gap-1.5 whitespace-nowrap font-heading text-xl font-extrabold tracking-[-0.03em] text-primary">
+        <div className="flex items-center gap-1.5 whitespace-nowrap font-heading text-xl font-bold tracking-[-0.03em] text-primary">
           <span className="h-1.75 w-1.75 shrink-0 rounded-full bg-accent" />
           E-Kimina
         </div>
 
         <ul className="hidden flex-1 justify-center gap-7 md:flex">
           {[
-            { label: copy.nav.features, href: "#features" },
             { label: copy.nav.how, href: "#how-it-works" },
-            { label: copy.nav.groups, href: "#groups" },
-            { label: copy.nav.pricing, href: "#pricing" },
+            { label: copy.nav.faq, href: "#faq" },
           ].map((link) => (
             <li key={link.href}>
               <a
@@ -63,7 +61,7 @@ export default function NavBar({ dark, setDark, lang, setLang }: NavBarProps) {
           <div className="relative" ref={languageRef}>
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 py-2 text-[0.78rem] font-medium text-foreground transition-colors hover:border-primary"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary px-3.5 py-2 text-[0.78rem] font-semibold text-foreground transition-colors hover:border-primary"
               onClick={() => setLangOpen((open) => !open)}
             >
               <span>{lang.code.toUpperCase()}</span>
@@ -78,7 +76,7 @@ export default function NavBar({ dark, setDark, lang, setLang }: NavBarProps) {
                     type="button"
                     className={cn(
                       "flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-[0.84rem] text-foreground transition-colors hover:bg-primary/10 hover:text-primary",
-                      lang.code === language.code && "bg-primary/10 font-medium text-primary",
+                      lang.code === language.code && "bg-primary/10 text-primary",
                     )}
                     onClick={() => {
                       setLang(language);

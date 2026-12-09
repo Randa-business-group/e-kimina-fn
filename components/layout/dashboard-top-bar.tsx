@@ -35,7 +35,7 @@ export function DashboardTopBar({ onOpenMobileNav }: DashboardTopBarProps) {
       >
         <Menu className="size-5" />
       </Button>
-      <span className="mr-auto min-w-0 truncate text-xs font-semibold uppercase tracking-[0.24em] text-text sm:text-[13px]">
+      <span className="mr-auto min-w-0 truncate text-xs font-semibold uppercase tracking-wide text-text sm:text-[13px]">
         {t("shell.workspace")}
       </span>
       <DropdownMenu>

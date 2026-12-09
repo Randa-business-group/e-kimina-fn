@@ -1,5 +1,6 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -51,10 +52,10 @@ export const VERIFICATION: Record<string, { label: string; tone: Tone }> = {
 export function PageShell({ title, description, actions, children }: { title: string; description: string; actions?: ReactNode; children: ReactNode }) {
   return (
     <main className="pb-5 lg:pt-2">
-      <div className="container mx-auto max-w-6xl space-y-4 px-4">
+      <div className="w-full min-w-0 space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">{title}</h1>
+            <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">{title}</h1>
             <p className="mt-1 text-sm text-text-muted">{description}</p>
           </div>
           {actions}
@@ -123,11 +124,7 @@ export function Pager({ page, totalPages, total, onPage, busy }: { page: number;
 }
 
 export function Loading({ label = "Loading…" }: { label?: string }) {
-  return (
-    <div className="flex items-center gap-2 py-8 text-sm text-text-muted">
-      <Loader2 className="size-4 animate-spin" /> {label}
-    </div>
-  );
+  return <ContentSkeleton variant="table" label={label} />;
 }
 
 export function Section({ title, children, className }: { title: string; children: ReactNode; className?: string }) {

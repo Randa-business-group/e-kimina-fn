@@ -4,7 +4,7 @@ import { Fragment, useDeferredValue, useState } from "react";
 import { ChevronDown, ChevronRight, Download, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { auditPath, type AuditFilter } from "@/lib/api/admin-api";
@@ -168,11 +168,11 @@ export function AuditLog({ groupId, platformGroupFilter }: { groupId: string | n
         </div>
         <div className="space-y-1">
           <Label htmlFor="al-from" className="text-xs text-text-muted">From</Label>
-          <Input id="al-from" type="date" value={from} onChange={(e) => (setFrom(e.target.value), reset())} className="h-9 w-40 border-border bg-bg" />
+          <DatePicker id="al-from" value={from} onValueChange={(value) => { setFrom(value); reset(); }} max={to || undefined} className="h-9 w-40 border-border bg-bg" />
         </div>
         <div className="space-y-1">
           <Label htmlFor="al-to" className="text-xs text-text-muted">To</Label>
-          <Input id="al-to" type="date" value={to} onChange={(e) => (setTo(e.target.value), reset())} className="h-9 w-40 border-border bg-bg" />
+          <DatePicker id="al-to" value={to} onValueChange={(value) => { setTo(value); reset(); }} min={from || undefined} className="h-9 w-40 border-border bg-bg" />
         </div>
         <Button variant="outline" size="sm" className="h-9" disabled={downloading} onClick={() => void download()}>
           {downloading ? <Loader2 className="animate-spin" /> : <Download />} CSV

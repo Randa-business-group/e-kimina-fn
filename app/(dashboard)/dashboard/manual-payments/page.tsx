@@ -1,5 +1,7 @@
 "use client";
 
+import { ContentSkeleton, PageSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useMemo, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { ExternalLink, Loader2 } from "lucide-react";
@@ -129,18 +131,14 @@ export default function ManualPaymentsPage() {
     }
   };
 
-  if (groupsQ.isLoading) {
-    return (
-      <main className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-text-muted" />
-      </main>
-    );
+  if (groupsQ.isLoading || roleDetailsQueries.some((query) => query.isLoading)) {
+    return <PageSkeleton variant="list" />;
   }
 
   if (groupsQ.isError || !groupsQ.data) {
     return (
       <main className="pb-5 lg:pt-2">
-        <div className="container mx-auto max-w-5xl px-4">
+        <div className="w-full min-w-0">
           <p className="text-destructive">{groupsQ.error?.message ?? "Could not load your groups."}</p>
         </div>
       </main>
@@ -150,7 +148,7 @@ export default function ManualPaymentsPage() {
   if (manageableGroups.length === 0) {
     return (
       <main className="pb-5 lg:pt-2">
-        <div className="container mx-auto max-w-5xl px-4 text-text-muted">
+        <div className="w-full min-w-0 text-text-muted">
           You do not have manual-payment review access in any group. Only{" "}
           <span className="font-medium text-text">GROUP_ADMIN</span> and{" "}
           <span className="font-medium text-text">TREASURER</span> can open this page.
@@ -161,10 +159,10 @@ export default function ManualPaymentsPage() {
 
   return (
     <main className="pb-5 lg:pt-2">
-      <div className="container mx-auto max-w-5xl space-y-5 px-4">
+      <div className="w-full min-w-0 space-y-5">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">Manual payments</h1>
+            <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">Manual payments</h1>
             <p className="mt-1 text-sm text-text-muted">
               Review manual transfer proofs by group. Group admins and treasurers can approve or reject, but never their own payment.
             </p>
@@ -188,12 +186,7 @@ export default function ManualPaymentsPage() {
           </div>
         </div>
 
-        {groupQ.isLoading || pendingQ.isLoading ? (
-          <div className="flex items-center gap-2 rounded-(--radius) border border-border bg-bg px-4 py-3 text-sm text-text-muted">
-            <Loader2 className="size-4 animate-spin" />
-            Loading manual payments…
-          </div>
-        ) : null}
+        {groupQ.isLoading || pendingQ.isLoading ? <ContentSkeleton variant="list" /> : null}
 
         {groupQ.isError ? <p className="text-destructive">{groupQ.error?.message}</p> : null}
         {pendingQ.isError ? <p className="text-destructive">{pendingQ.error?.message}</p> : null}
@@ -212,9 +205,9 @@ export default function ManualPaymentsPage() {
                 No pending manual payments in this group.
               </div>
             ) : (
-              <ul className="space-y-3">
+              <ItemGroup asChild><ul className="space-y-3">
                 {list.map((d) => (
-                  <li
+                  <Item asChild variant="plain" key={d.id}><li
                     key={d.id}
                     className="flex flex-col gap-3 rounded-(--radius) border border-border bg-bg px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                   >
@@ -259,9 +252,9 @@ export default function ManualPaymentsPage() {
                         </>
                       ) : null}
                     </div>
-                  </li>
+                  </li></Item>
                 ))}
-              </ul>
+              </ul></ItemGroup>
             )}
           </>
         )}

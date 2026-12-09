@@ -1,10 +1,11 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import { useMemo, useState } from "react";
 import { Download, FileText, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -57,11 +58,7 @@ function Downloads({ path, pdf = true, csv = true }: { path: string; pdf?: boole
 
 function Loading({ q }: { q: { isLoading: boolean; isError: boolean; error: Error | null } }) {
   if (q.isLoading)
-    return (
-      <div className="flex items-center gap-2 py-8 text-sm text-text-muted">
-        <Loader2 className="size-4 animate-spin" /> Loading…
-      </div>
-    );
+    return <ContentSkeleton variant="table" />;
   if (q.isError) return <p className="py-5 text-sm text-destructive">{q.error?.message ?? "Could not load the report."}</p>;
   return null;
 }
@@ -493,10 +490,10 @@ export function ReportsPage() {
 
   return (
     <main className="pb-5 lg:pt-2">
-      <div className="container mx-auto max-w-6xl space-y-4 px-4">
+      <div className="w-full min-w-0 space-y-4">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">Reports</h1>
+            <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">Reports</h1>
             <p className="mt-1 text-sm text-text-muted">Statements, contributions, loans and cash, with CSV and PDF downloads.</p>
           </div>
           <div className="flex flex-wrap items-end gap-3">
@@ -518,11 +515,11 @@ export function ReportsPage() {
             </div>
             <div className="space-y-1">
               <Label htmlFor="r-from" className="text-xs text-text-muted">From</Label>
-              <Input id="r-from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="h-9 w-40 border-border bg-bg" />
+              <DatePicker id="r-from" value={from} onValueChange={setFrom} max={to || undefined} className="h-9 w-40 border-border bg-bg" />
             </div>
             <div className="space-y-1">
               <Label htmlFor="r-to" className="text-xs text-text-muted">To</Label>
-              <Input id="r-to" type="date" value={to} onChange={(e) => setTo(e.target.value)} className="h-9 w-40 border-border bg-bg" />
+              <DatePicker id="r-to" value={to} onValueChange={setTo} min={from || undefined} className="h-9 w-40 border-border bg-bg" />
             </div>
           </div>
         </div>

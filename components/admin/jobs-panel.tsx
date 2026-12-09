@@ -1,5 +1,6 @@
 "use client";
 
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { RotateCcw } from "lucide-react";
 import { toast } from "sonner";
@@ -61,13 +62,13 @@ export function JobsPanel() {
         {d.oldestPendingSeconds ? `${d.oldestPendingSeconds}s` : "none"}
       </p>
       {d.backlog.length ? (
-        <ul className="flex flex-wrap gap-2 text-xs">
+        <ItemGroup asChild><ul className="flex flex-wrap gap-2 text-xs">
           {d.backlog.map((b) => (
-            <li key={`${b.type}-${b.status}`} className="rounded-sm border border-border px-2 py-0.5 text-text">
+            <Item asChild variant="plain" key={`${b.type}-${b.status}`}><li key={`${b.type}-${b.status}`} className="rounded-sm border border-border px-2 py-0.5 text-text">
               {b.type} · {b.status.toLowerCase()} · {b.count}
-            </li>
+            </li></Item>
           ))}
-        </ul>
+        </ul></ItemGroup>
       ) : null}
       <div className="overflow-auto rounded-(--radius) border border-border bg-bg">
         <table className="w-full min-w-180 text-sm">

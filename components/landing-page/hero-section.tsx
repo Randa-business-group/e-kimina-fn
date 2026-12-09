@@ -79,7 +79,7 @@ export default function HeroSection({ dark, lang }: HeroSectionProps) {
       <div className="relative mx-auto max-w-7xl">
         <div className="max-w-3xl min-w-0 py-4 sm:py-8 lg:py-12">
 
-          <h1 className="mt-6 max-w-3xl text-5xl font-bold leading-[0.94] tracking-tight text-white text-balance sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-3xl text-5xl font-bold leading-[1.1] tracking-tight text-white text-balance sm:text-6xl lg:text-7xl">
             <span key={lang.code} className="landing-fade-in">
               {copy.hero.titleA}
             </span>
@@ -101,12 +101,12 @@ export default function HeroSection({ dark, lang }: HeroSectionProps) {
             >
               <Apple size={20} />
               <div>
-                <div className="text-[11px] uppercase tracking-[0.18em] text-black/55">
+                <div className="text-[11px] uppercase tracking-wide text-black/55">
                   <span key={lang.code} className="landing-fade-in">
                     {copy.hero.appStoreTop}
                   </span>
                 </div>
-                <div className="text-sm font-bold">
+                <div className="text-sm font-semibold">
                   <span key={lang.code} className="landing-fade-in">
                     {copy.hero.appStoreBottom}
                   </span>
@@ -120,12 +120,12 @@ export default function HeroSection({ dark, lang }: HeroSectionProps) {
             >
               <Play size={20} />
               <div>
-                <div className="text-[11px] uppercase tracking-[0.18em] text-white/60">
+                <div className="text-[11px] uppercase tracking-wide text-white/60">
                   <span key={lang.code} className="landing-fade-in">
                     {copy.hero.playTop}
                   </span>
                 </div>
-                <div className="text-sm font-bold">
+                <div className="text-sm font-semibold">
                   <span key={lang.code} className="landing-fade-in">
                     {copy.hero.playBottom}
                   </span>

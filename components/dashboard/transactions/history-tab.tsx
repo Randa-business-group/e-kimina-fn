@@ -1,5 +1,6 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,7 @@ import {
   useUserFinanceSummaryQuery,
   userFinanceHistoryPageSize,
 } from "@/lib/query/user-finance-queries";
-import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type HistoryTabProps = {
   selectedGroupId?: string;
@@ -79,14 +80,7 @@ export function HistoryTab({ selectedGroupId }: HistoryTabProps = {}) {
       <div className="min-w-0 flex-1 space-y-5">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {summaryLoading
-            ? Array.from({ length: 2 }).map((_, i) => (
-                <Card key={i} className="border-border bg-bg">
-                  <CardContent className="p-4">
-                    <p className="h-3 w-20 animate-pulse rounded bg-border" />
-                    <p className="mt-2 h-6 w-24 animate-pulse rounded bg-border" />
-                  </CardContent>
-                </Card>
-              ))
+            ? <ContentSkeleton variant="list" />
             : groupBalances.map((b) => (
                 <Card key={b.groupId} className="border-border bg-bg">
                   <CardContent className="p-4">
@@ -105,9 +99,7 @@ export function HistoryTab({ selectedGroupId }: HistoryTabProps = {}) {
             <CardContent className="p-4">
               <p className="text-xs text-text-muted">Total</p>
               <p className="mt-1 text-lg font-bold text-text">
-                {summaryLoading ? (
-                  <span className="inline-block h-6 w-24 animate-pulse rounded bg-border" />
-                ) : (
+                {summaryLoading ? <ContentSkeleton variant="list" /> : (
                   formatCurrency(totalContributed, currency)
                 )}
               </p>
@@ -131,9 +123,7 @@ export function HistoryTab({ selectedGroupId }: HistoryTabProps = {}) {
                   totalFines > 0 ? "text-destructive" : "text-text",
                 )}
               >
-                {summaryLoading ? (
-                  <span className="inline-block h-6 w-24 animate-pulse rounded bg-border" />
-                ) : (
+                {summaryLoading ? <ContentSkeleton variant="list" /> : (
                   formatCurrency(totalFines, currency)
                 )}
               </p>
@@ -149,12 +139,7 @@ export function HistoryTab({ selectedGroupId }: HistoryTabProps = {}) {
         )}
 
         <div className="space-y-4">
-          {loading && !transactions.length ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-text-muted">
-              <Loader2 className="size-4 animate-spin" />
-              Loading history…
-            </div>
-          ) : null}
+          {loading && !transactions.length ? <ContentSkeleton variant="list" /> : null}
 
           {grouped.map(([dateLabel, txs]) => (
             <div key={dateLabel}>

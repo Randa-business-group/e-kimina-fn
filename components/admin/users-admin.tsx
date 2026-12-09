@@ -1,5 +1,6 @@
 "use client";
 
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useDeferredValue, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -256,9 +257,9 @@ function UserDetail({ id }: { id: string }) {
         {u.memberships.length === 0 ? (
           <p className="text-sm text-text-muted">Not in any group.</p>
         ) : (
-          <ul className="divide-y divide-border rounded-(--radius) border border-border">
+          <ItemGroup asChild><ul className="divide-y divide-border rounded-(--radius) border border-border">
             {u.memberships.map((m) => (
-              <li key={m.groupId} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
+              <Item asChild variant="plain" key={m.groupId}><li key={m.groupId} className="flex items-center justify-between gap-3 px-3 py-2 text-sm">
                 <span className="min-w-0 truncate text-text">
                   {m.groupName}
                   {m.groupDeleted ? <span className="text-text-muted"> (deleted)</span> : null}
@@ -266,9 +267,9 @@ function UserDetail({ id }: { id: string }) {
                 <span className="shrink-0 text-xs text-text-muted">
                   {m.role.replace("_", " ").toLowerCase()} · {m.membershipStatus.toLowerCase().replace("_", " ")}
                 </span>
-              </li>
+              </li></Item>
             ))}
-          </ul>
+          </ul></ItemGroup>
         )}
       </Section>
 
@@ -276,17 +277,17 @@ function UserDetail({ id }: { id: string }) {
         {u.recentActivity.length === 0 ? (
           <p className="text-sm text-text-muted">Nothing recorded yet.</p>
         ) : (
-          <ul className="space-y-1.5 text-sm">
+          <ItemGroup asChild><ul className="space-y-1.5 text-sm">
             {u.recentActivity.map((a) => (
-              <li key={a.id} className="flex justify-between gap-3">
+              <Item asChild variant="plain" key={a.id}><li key={a.id} className="flex justify-between gap-3">
                 <span className="min-w-0 truncate font-mono text-xs text-text">{a.action}</span>
                 <span className="shrink-0 text-xs text-text-muted">
                   {a.actorId !== id && a.actorName ? `by ${a.actorName} · ` : ""}
                   {fmtDateTime(a.createdAt)}
                 </span>
-              </li>
+              </li></Item>
             ))}
-          </ul>
+          </ul></ItemGroup>
         )}
       </Section>
 
