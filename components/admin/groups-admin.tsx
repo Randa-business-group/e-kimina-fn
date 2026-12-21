@@ -1,5 +1,6 @@
 "use client";
 
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useDeferredValue, useState } from "react";
 import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -252,16 +253,16 @@ function GroupDetail({ id }: { id: string }) {
       </Section>
 
       <Section title="Leaders">
-        <ul className="space-y-1 text-sm">
+        <ItemGroup asChild><ul className="space-y-1 text-sm">
           {g.leaders.map((l) => (
-            <li key={l.id + l.role} className="flex justify-between gap-3">
+            <Item asChild variant="plain" key={l.id + l.role}><li key={l.id + l.role} className="flex justify-between gap-3">
               <span className="text-text">{l.fullName}</span>
               <span className="text-xs text-text-muted">
                 {l.role === "GROUP_ADMIN" ? "Admin" : "Treasurer"} · {l.phoneNumber ?? l.email}
               </span>
-            </li>
+            </li></Item>
           ))}
-        </ul>
+        </ul></ItemGroup>
       </Section>
 
       <PaymentAccountForm groupId={id} account={g.paymentAccount} />
@@ -270,16 +271,16 @@ function GroupDetail({ id }: { id: string }) {
         {g.recentActivity.length === 0 ? (
           <p className="text-sm text-text-muted">Nothing recorded yet.</p>
         ) : (
-          <ul className="space-y-1.5">
+          <ItemGroup asChild><ul className="space-y-1.5">
             {g.recentActivity.map((a) => (
-              <li key={a.id} className="flex justify-between gap-3">
+              <Item asChild variant="plain" key={a.id}><li key={a.id} className="flex justify-between gap-3">
                 <span className="min-w-0 truncate font-mono text-xs text-text">{a.action}</span>
                 <span className="shrink-0 text-xs text-text-muted">
                   {a.actorName ?? "system"} · {fmtDateTime(a.createdAt)}
                 </span>
-              </li>
+              </li></Item>
             ))}
-          </ul>
+          </ul></ItemGroup>
         )}
       </Section>
 

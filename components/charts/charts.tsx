@@ -239,7 +239,7 @@ export function ChartCard({
 }) {
   const [table, setTable] = useState(false);
   return (
-    <section className={cn("rounded-(--radius) border border-border bg-card p-4 shadow-[0_1px_2px_rgba(91,48,20,0.04)] sm:p-4", className)}>
+    <section className={cn("rounded-(--radius) border border-border bg-card p-4 shadow-sm sm:p-4", className)}>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           <Icon aria-hidden className="mt-0.5 size-6 shrink-0 text-primary" strokeWidth={1.8} />
@@ -318,7 +318,7 @@ export function StatTile({
   icon?: LucideIcon;
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-(--radius) border border-border bg-card p-4 shadow-[0_1px_2px_rgba(91,48,20,0.04)] sm:flex-row sm:items-start sm:gap-4">
+    <div className="flex flex-col gap-3 rounded-(--radius) border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-start sm:gap-4">
       {Icon ? (
         <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary sm:size-12">
           <Icon className="size-5 sm:size-6" strokeWidth={1.8} />

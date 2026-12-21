@@ -6,6 +6,7 @@ export type LoanConfig = {
   repaymentPeriodDays: number;
   allowExceedContribution: boolean;
   maxLoanMultiplier: number | null;
+  exceedContributionAmount: number | null;
   allowPartialPayments: boolean;
   penaltyRate: number | null;
   gracePeriodDays: number;
@@ -18,8 +19,8 @@ export type UpsertLoanConfigRequest = {
   interestRate: number;
   repaymentPeriodDays: number;
   allowExceedContribution: boolean;
-  /** Omitted when not limiting; maps to `null` in the database. */
-  maxLoanMultiplier?: number;
+  /** Fixed amount added to contribution when exceed mode is enabled. */
+  exceedContributionAmount?: number;
   allowPartialPayments: boolean;
   /** Omitted to disable; maps to `null` in the database. */
   penaltyRate?: number;

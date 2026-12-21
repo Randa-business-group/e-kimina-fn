@@ -1,6 +1,8 @@
 "use client";
 
-import { Clock, Loader2 } from "lucide-react";
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
+import { Clock } from "lucide-react";
 import { useMyPendingManualDepositsQuery } from "@/lib/query/groups-queries";
 import { cn } from "@/utils/cn";
 
@@ -37,12 +39,7 @@ export function MyManualDepositPendingNotice({
 
   if (!enabled) return null;
   if (q.isLoading) {
-    return (
-      <div className="flex items-center gap-2 rounded-(--radius) border border-border bg-secondary/40 px-4 py-3 text-sm text-text-muted">
-        <Loader2 className="size-4 animate-spin" />
-        Checking your payments…
-      </div>
-    );
+    return <ContentSkeleton variant="list" />;
   }
   if (q.isError) return null;
 
@@ -63,9 +60,9 @@ export function MyManualDepositPendingNotice({
             A group admin must confirm your bank transfer before your balance is updated. You can still
             use the app — no action is required from you here.
           </p>
-          <ul className="mt-2 space-y-1.5 text-text">
+          <ItemGroup asChild><ul className="mt-2 space-y-1.5 text-text">
             {items.map((d) => (
-              <li key={d.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <Item asChild variant="plain" key={d.id}><li key={d.id} className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
                 <span className="text-text-muted">
                   Submitted {new Date(d.createdAt).toLocaleString()}
                 </span>
@@ -73,9 +70,9 @@ export function MyManualDepositPendingNotice({
                   {fmt(d.amount, d.currency)} —{" "}
                   {d.status === "PENDING_VERIFICATION" ? "Awaiting review" : d.status}
                 </span>
-              </li>
+              </li></Item>
             ))}
-          </ul>
+          </ul></ItemGroup>
         </div>
       </div>
     </div>

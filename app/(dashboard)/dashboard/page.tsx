@@ -1,5 +1,7 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import {
@@ -10,7 +12,6 @@ import {
   CalendarDays,
   HandCoins,
   Layers,
-  Loader2,
   Users,
   UsersRound,
   Wallet,
@@ -33,7 +34,6 @@ function greetingKey() {
 
 const roleLabel = (r: string) => (r === "GROUP_ADMIN" ? "Admin" : r === "TREASURER" ? "Treasurer" : "Member");
 
-/** Soft peach wave tucked into a card's bottom-right corner. */
 function CornerWave() {
   return (
     <svg
@@ -41,8 +41,8 @@ function CornerWave() {
       viewBox="0 0 190 70"
       className="pointer-events-none absolute bottom-0 right-0 w-44 dark:opacity-15"
     >
-      <path d="M0 70 C 60 62, 110 30, 190 0 V70 Z" fill="#f8e2d2" />
-      <path d="M70 70 C 110 64, 150 44, 190 26 V70 Z" fill="#f4d3bc" />
+      <path d="M0 70 C 60 62, 110 30, 190 0 V70 Z" fill="var(--primary-soft)" />
+      <path d="M70 70 C 110 64, 150 44, 190 26 V70 Z" fill="var(--accent-soft)" />
     </svg>
   );
 }
@@ -66,7 +66,7 @@ function Panel({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-(--radius) border border-border bg-card p-4 shadow-[0_1px_2px_rgba(91,48,20,0.04)] sm:p-4",
+        "relative overflow-hidden rounded-(--radius) border border-border bg-card p-4 shadow-sm sm:p-4",
         wave && "pb-6 sm:pb-7",
         className,
       )}
@@ -116,14 +116,14 @@ export default function DashboardPage() {
 
   return (
     <div className="w-full pb-5 lg:pt-2">
-      <div className="mx-auto flex max-w-350 flex-col gap-4 lg:gap-5">
+      <div className="flex w-full min-w-0 flex-col gap-4 lg:gap-5">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="flex items-center gap-3 text-[15px] text-text sm:text-base">
               <span aria-hidden className="h-[3px] w-7 rounded-full bg-primary sm:w-8" />
               {t(greetingKey())}
             </p>
-            <h1 className="mt-2 font-display text-[30px] font-semibold leading-tight tracking-[-0.01em] text-text md:text-[44px]">
+            <h1 className="mt-2 font-display text-[30px] font-bold leading-tight tracking-[-0.01em] text-text md:text-[44px]">
               {t("home.welcome")}
               {firstName ? `, ${firstName}` : ""}
             </h1>
@@ -132,19 +132,14 @@ export default function DashboardPage() {
           <p className="flex h-11 items-center gap-3 rounded-(--radius) border border-border bg-card/70 px-4 text-[15px] font-medium text-text sm:h-12 sm:px-4 sm:text-base">
             <CalendarDays aria-hidden className="size-5 text-primary" />
             {new Date().toLocaleDateString(locale === "en" ? "en-GB" : `${locale}-RW`, {
-              weekday: "long",
-              year: "numeric",
-              month: "long",
               day: "numeric",
+              month: "long",
+              year: "numeric",
             })}
           </p>
         </div>
 
-        {q.isLoading ? (
-          <div className="flex items-center gap-2 py-10 text-sm text-text-muted">
-            <Loader2 className="size-4 animate-spin" /> {t("shell.loading")}
-          </div>
-        ) : q.isError || !d ? (
+        {q.isLoading ? <ContentSkeleton variant="overview" /> : q.isError || !d ? (
           <p className="py-8 text-sm text-destructive">{q.error?.message ?? t("home.loadError")}</p>
         ) : (
           <>
@@ -187,9 +182,9 @@ export default function DashboardPage() {
                   {d.recent.length === 0 ? (
                     <p className="text-[15px] text-text-muted">{t("home.noTransactions")}</p>
                   ) : (
-                    <ul className="mt-1 divide-y divide-border">
+                    <ItemGroup asChild><ul className="mt-1 divide-y divide-border">
                       {d.recent.map((r) => (
-                        <li key={r.id} className="flex items-center justify-between gap-3 py-2.5">
+                        <Item asChild variant="plain" key={r.id}><li key={r.id} className="flex items-center justify-between gap-3 py-2.5">
                           <div className="flex min-w-0 items-center gap-3">
                             <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary-soft text-primary">
                               {r.isCredit ? <ArrowDownLeft className="size-4" /> : <ArrowUpRight className="size-4" />}
@@ -205,9 +200,9 @@ export default function DashboardPage() {
                             {r.isCredit ? "+" : "−"}
                             {rwf(r.amount)}
                           </span>
-                        </li>
+                        </li></Item>
                       ))}
-                    </ul>
+                    </ul></ItemGroup>
                   )}
                 </Panel>
               </div>
@@ -217,11 +212,11 @@ export default function DashboardPage() {
                   {d.upcoming.length === 0 ? (
                     <p className="text-[15px] text-text-muted">{t("home.nothingDue")}</p>
                   ) : (
-                    <ul className="mt-1 space-y-2.5">
+                    <ItemGroup asChild><ul className="mt-1 space-y-2.5">
                       {d.upcoming.map((u) => {
                         const overdue = new Date(u.dueDate) < new Date();
                         return (
-                          <li key={u.id} className="flex items-start justify-between gap-3">
+                          <Item asChild variant="plain" key={u.id}><li key={u.id} className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
                               <p className="truncate text-sm text-text">{u.description}</p>
                               <p className="flex items-center gap-1.5 text-xs text-text-muted">
@@ -233,10 +228,10 @@ export default function DashboardPage() {
                               </p>
                             </div>
                             <span className="shrink-0 text-sm font-medium tabular-nums text-text">{rwf(u.amount)}</span>
-                          </li>
+                          </li></Item>
                         );
                       })}
-                    </ul>
+                    </ul></ItemGroup>
                   )}
                 </Panel>
 
@@ -244,9 +239,9 @@ export default function DashboardPage() {
                   {d.meetings.length === 0 ? (
                     <p className="text-[15px] text-text-muted">{t("home.noMeetings")}</p>
                   ) : (
-                    <ul className="mt-1 space-y-2.5">
+                    <ItemGroup asChild><ul className="mt-1 space-y-2.5">
                       {d.meetings.map((m) => (
-                        <li key={m.id} className="flex items-start gap-3">
+                        <Item asChild variant="plain" key={m.id}><li key={m.id} className="flex items-start gap-3">
                           <CalendarDays className="mt-0.5 size-4 shrink-0 text-text-muted" />
                           <div className="min-w-0">
                             <p className="truncate text-sm text-text">{m.title}</p>
@@ -255,9 +250,9 @@ export default function DashboardPage() {
                               {m.location ? ` · ${m.location}` : ""}
                             </p>
                           </div>
-                        </li>
+                        </li></Item>
                       ))}
-                    </ul>
+                    </ul></ItemGroup>
                   )}
                 </Panel>
               </div>
@@ -313,5 +308,74 @@ export default function DashboardPage() {
         )}
       </div>
     </div>
+  );
+}
+
+function QuickAction({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+}) {
+  return (
+    <Link href={href} className="rounded-md border border-border px-3 py-3 text-text hover:bg-secondary/40">
+      <div className="mx-auto mb-1 flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
+        {icon}
+      </div>
+      <p className="text-xs">{label}</p>
+    </Link>
+  );
+}
+
+function DonutChart({
+  items,
+  total,
+}: {
+  items: { label: string; value: number; color: string }[];
+  total: number;
+}) {
+  const radius = 52;
+  const stroke = 16;
+  const c = 2 * Math.PI * radius;
+
+  if (total <= 0) {
+    return (
+      <div className="flex size-[140px] items-center justify-center rounded-full border border-border text-xs text-text-muted">
+        No due
+      </div>
+    );
+  }
+
+  const chartItems = items.reduce(
+    (acc, item) => {
+      const len = Math.max(0, c * (item.value / total));
+      const offset = acc.length > 0 ? acc[acc.length - 1].offset + acc[acc.length - 1].len : 0;
+      acc.push({ ...item, len, offset });
+      return acc;
+    },
+    [] as { label: string; value: number; color: string; len: number; offset: number }[]
+  );
+
+  return (
+    <svg width="140" height="140" viewBox="0 0 140 140" className="-rotate-90">
+      <circle cx="70" cy="70" r={radius} fill="none" stroke="var(--color-border)" strokeWidth={stroke} />
+      {chartItems.map((d) => (
+        <circle
+          key={d.label}
+          cx="70"
+          cy="70"
+          r={radius}
+          fill="none"
+          stroke={d.color}
+          strokeWidth={stroke}
+          strokeDasharray={`${d.len} ${c - d.len}`}
+          strokeDashoffset={-d.offset}
+          strokeLinecap="butt"
+        />
+      ))}
+    </svg>
   );
 }

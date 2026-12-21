@@ -11,16 +11,21 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
+import { PageSkeleton } from "@/components/ui/loading-skeleton";
 import { Button } from "@/components/ui/button";
 import { DepositModal } from "@/components/dashboard/groups/deposit-modal";
 import { HistoryTab } from "@/components/dashboard/transactions/history-tab";
 import { UpcomingTab } from "@/components/dashboard/transactions/upcoming-tab";
 import { useGroupQuery, useGroupsQuery } from "@/lib/query/groups-queries";
-import { useUserFinanceUpcomingQuery } from "@/lib/query/user-finance-queries";
+import {
+  useUserFinanceSummaryQuery,
+  useUserFinanceUpcomingQuery,
+} from "@/lib/query/user-finance-queries";
 import { formatCurrency } from "@/lib/transactions-utils";
 
 export default function TransactionsPageContent() {
   const groupsQuery = useGroupsQuery("mine");
+  const summaryQuery = useUserFinanceSummaryQuery();
   const upcomingQuery = useUserFinanceUpcomingQuery();
   const [chosenGroupId, setChosenGroupId] = useState("");
   const [payGroupId, setPayGroupId] = useState<string | null>(null);
@@ -34,6 +39,8 @@ export default function TransactionsPageContent() {
     return groups[0]?.id ?? "";
   }, [chosenGroupId, groups]);
   const payments = useMemo(() => upcomingQuery.data?.items ?? [], [upcomingQuery.data]);
+  const allBalances = summaryQuery.data?.groupBalances ?? [];
+  const totalSavings = allBalances.reduce((sum, row) => sum + row.totalContributed, 0);
   const filteredPayments = useMemo(
     () =>
       selectedGroupId
@@ -59,11 +66,13 @@ export default function TransactionsPageContent() {
   );
   const currency = filteredPayments[0]?.currency ?? "RWF";
 
+  if (groupsQuery.isLoading) return <PageSkeleton variant="list" />;
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">
+          <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">
             Deposits
           </h1>
           <p className="mt-1 text-sm text-text-muted">
@@ -96,29 +105,6 @@ export default function TransactionsPageContent() {
             Deposit now
           </Button>
         </div>
-      </div>
-
-      <div className="grid gap-3 sm:grid-cols-3">
-        <SummaryCard
-          icon={<Wallet className="size-4" />}
-          label="Total due"
-          value={formatCurrency(totalDue, currency)}
-          tone={overdueCount > 0 ? "danger" : "default"}
-          helper={`${filteredPayments.length} payment item${filteredPayments.length === 1 ? "" : "s"}`}
-        />
-        <SummaryCard
-          icon={<TriangleAlert className="size-4" />}
-          label="Overdue"
-          value={String(overdueCount)}
-          tone={overdueCount > 0 ? "danger" : "default"}
-          helper={overdueCount > 0 ? "Pay these first" : "Nothing overdue"}
-        />
-        <SummaryCard
-          icon={<CreditCard className="size-4" />}
-          label="Pending review"
-          value={String(pendingConfirmationCount)}
-          helper="Manual transfers waiting for confirmation"
-        />
       </div>
 
       <Tabs defaultValue="due">

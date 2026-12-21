@@ -1,5 +1,6 @@
 "use client";
 
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -51,11 +52,11 @@ export function DeletionRequests() {
       ) : !list.data?.length ? (
         <p className="text-sm text-text-muted">Nothing here.</p>
       ) : (
-        <ul className="space-y-3">
+        <ItemGroup asChild><ul className="space-y-3">
           {list.data.map((r) => {
             const late = r.status === "PENDING" && new Date(r.dueBy) < new Date();
             return (
-              <li key={r.id} className="space-y-2 rounded-(--radius) border border-border bg-bg p-4">
+              <Item asChild variant="plain" key={r.id}><li key={r.id} className="space-y-2 rounded-(--radius) border border-border bg-bg p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className="font-medium text-text">{r.user.fullName}</p>
@@ -72,11 +73,11 @@ export function DeletionRequests() {
                 {r.reason ? <p className="text-sm text-text">“{r.reason}”</p> : null}
                 {r.decisionNote ? <p className="text-sm text-text-muted">Note: {r.decisionNote}</p> : null}
                 {r.blockers.length ? (
-                  <ul className="list-disc space-y-0.5 pl-5 text-sm text-text-muted">
+                  <ItemGroup asChild><ul className="list-disc space-y-0.5 pl-5 text-sm text-text-muted">
                     {r.blockers.map((b) => (
-                      <li key={b}>{b}</li>
+                      <Item asChild variant="plain" key={b}><li key={b}>{b}</li></Item>
                     ))}
-                  </ul>
+                  </ul></ItemGroup>
                 ) : null}
                 {r.status === "PENDING" ? (
                   <div className="flex gap-2">
@@ -88,10 +89,10 @@ export function DeletionRequests() {
                     </Button>
                   </div>
                 ) : null}
-              </li>
+              </li></Item>
             );
           })}
-        </ul>
+        </ul></ItemGroup>
       )}
 
       <Dialog open={Boolean(target)} onOpenChange={(o) => !o && setTarget(null)}>

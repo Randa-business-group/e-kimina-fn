@@ -1,10 +1,10 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import { UpcomingRow } from "./upcoming-row";
 import { formatCurrency } from "@/lib/transactions-utils";
 import { cn } from "@/utils/cn";
 import { useUserFinanceUpcomingQuery } from "@/lib/query/user-finance-queries";
-import { Loader2 } from "lucide-react";
 import type { UpcomingPayment } from "@/types/transactions";
 
 function partitionPayments(payments: UpcomingPayment[]) {
@@ -47,12 +47,7 @@ export function UpcomingTab({
   const totalOverdue = overdue.reduce((s, p) => s + p.amount, 0);
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center gap-2 py-24 text-sm text-text-muted">
-        <Loader2 className="size-4 animate-spin" />
-        Loading upcoming payments…
-      </div>
-    );
+    return <ContentSkeleton variant="list" />;
   }
 
   if (isError) {

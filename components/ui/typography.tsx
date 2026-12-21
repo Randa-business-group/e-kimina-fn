@@ -7,7 +7,7 @@ const headingVariants = cva(
   {
     variants: {
       level: {
-        h1: "text-3xl md:text-4xl lg:text-5xl",
+        h1: "text-3xl font-bold md:text-4xl lg:text-5xl",
         h2: "text-2xl md:text-3xl lg:text-4xl",
         h3: "text-xl md:text-2xl lg:text-3xl",
         h4: "text-lg md:text-xl lg:text-2xl",

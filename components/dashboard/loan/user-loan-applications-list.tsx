@@ -1,5 +1,6 @@
 "use client";
 
+import { Item, ItemGroup } from "@/components/ui/item";
 import type { UserLoansResponse } from "@/types/user-loans-schema";
 import { fmt, fmtDate, fmtDateTime } from "@/lib/loans-utils";
 import { cn } from "@/utils/cn";
@@ -36,11 +37,11 @@ export function UserLoanApplicationsList({ applications }: Props) {
   }
 
   return (
-    <ul className="space-y-3">
+    <ItemGroup asChild><ul className="space-y-3">
       {applications.map((a) => {
         const pill = appStatusPill(a.status);
         return (
-          <li
+          <Item asChild variant="plain" key={a.id}><li
             key={a.id}
             className="rounded-(--radius) border border-border bg-bg p-4"
           >
@@ -110,9 +111,9 @@ export function UserLoanApplicationsList({ applications }: Props) {
                 Disbursed loan ID: {a.disbursedLoanId}
               </p>
             )}
-          </li>
+          </li></Item>
         );
       })}
-    </ul>
+    </ul></ItemGroup>
   );
 }

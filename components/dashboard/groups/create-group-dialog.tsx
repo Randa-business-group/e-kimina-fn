@@ -1,5 +1,6 @@
 "use client";
 
+import { ItemGroup } from "@/components/ui/item";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { useState } from "react";
@@ -116,7 +117,7 @@ export function CreateGroupDialog({ open, onOpenChange }: CreateGroupDialogProps
             Two quick steps: group details, then invite your treasurer by email. If they do not have an
             account yet, they will receive a link to register and become treasurer.
           </DialogDescription>
-          <ol className="flex gap-2" aria-label="Steps">
+          <ItemGroup asChild><ol className="flex gap-2" aria-label="Steps">
             {[0, 1].map((i) => (
               <li
                 key={i}
@@ -126,7 +127,7 @@ export function CreateGroupDialog({ open, onOpenChange }: CreateGroupDialogProps
                 )}
               />
             ))}
-          </ol>
+          </ol></ItemGroup>
           <p className="text-xs font-medium uppercase tracking-wider text-text-muted">
             Step {step + 1} of 2 · {step === 0 ? "Group info" : "Treasurer"}
           </p>

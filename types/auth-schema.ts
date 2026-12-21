@@ -79,10 +79,8 @@ export const registerRequestSchema = z.object({
   invitationToken: z.string().min(16).max(128).optional(),
 }) satisfies z.ZodType<RegisterRequest>;
 
-/** Sign-up page fields — combined into `RegisterRequest.fullName` before POST. */
 export const registerFormSchema = z.object({
-  firstName: z.string().min(1, "First name is required").max(80),
-  lastName: z.string().min(1, "Last name is required").max(80),
+  fullName: z.string().trim().min(2, "Full name must be at least 2 characters").max(160),
   email: z.string().email("Enter a valid email address"),
   password: z.string().min(8).max(72),
 });

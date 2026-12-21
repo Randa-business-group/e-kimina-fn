@@ -1,5 +1,6 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import { useState } from "react";
 import { Bell, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -76,12 +77,7 @@ export function NotificationBell() {
           </div>
         </DropdownMenuLabel>
         <div className="max-h-80 overflow-y-auto">
-          {listQ.isLoading && (
-            <div className="flex items-center justify-center gap-2 py-6 text-text-muted">
-              <Loader2 className="size-4 animate-spin" />
-              Loading…
-            </div>
-          )}
+          {listQ.isLoading && <ContentSkeleton variant="list" />}
           {listQ.isError && (
             <p className="px-3 py-4 text-sm text-destructive">
               {listQ.error?.message ?? "Could not load notifications."}

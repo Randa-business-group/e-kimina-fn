@@ -4,17 +4,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { KeyRound, Lock, Mail, MessageSquareText, Smartphone } from "lucide-react";
+import { Mail, Smartphone } from "lucide-react";
 import {
   AuthAlert,
   AuthButton,
   AuthField as Field,
   AuthFooter,
   AuthShell,
+  GoogleAuthOption,
   PasswordToggle,
   authFormClass,
   authLinkClass as linkClass,
-} from "@/components/auth/auth-shell";
+} from "@/components/auth/minimal-auth";
 import { tokenStorage } from "@/lib/api/api-client";
 import {
   login,
@@ -150,10 +151,11 @@ export default function LoginPage() {
       ? "Verify"
       : mode === "phone" && !codeSent
         ? "Send code"
-        : "Sign in";
+        : "Continue";
 
   return (
-    <AuthShell icon={Lock} title="Welcome Back" subtitle={subtitle} steps={3} step={challenge ? 1 : 0}>
+    <AuthShell title={challenge ? "Verify your identity" : "Welcome back"} subtitle={subtitle} steps={3} step={challenge ? 1 : 0}>
+      {!challenge ? <GoogleAuthOption /> : null}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -168,7 +170,7 @@ export default function LoginPage() {
 
         {challenge ? (
           <>
-            <p className="text-center text-sm text-bark lg:text-[15.5px]">
+            <p className="text-center text-sm leading-6 text-neutral-400">
               {useRecovery
                 ? "Enter one of the recovery codes you saved."
                 : challenge.method === "TOTP"
@@ -178,7 +180,6 @@ export default function LoginPage() {
             <Field
               id="code"
               label={useRecovery ? "Recovery code" : "Code"}
-              icon={<KeyRound />}
               autoFocus
               inputMode={useRecovery ? "text" : "numeric"}
               autoComplete="one-time-code"
@@ -199,7 +200,7 @@ export default function LoginPage() {
                   Send a new code
                 </button>
               ) : null}
-              <button type="button" className="text-bark transition hover:text-ink-brown" onClick={() => setChallenge(null)}>
+              <button type="button" className="text-neutral-400 transition hover:text-white" onClick={() => setChallenge(null)}>
                 Back
               </button>
             </div>
@@ -209,35 +210,35 @@ export default function LoginPage() {
             <Field
               id="identifier"
               label="Email or phone number"
-              icon={<Mail />}
               autoComplete="username"
-              placeholder="Email or Phone Number"
+              placeholder="Enter email or phone number"
+              required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
             />
             <Field
               id="password"
               label="Password"
-              icon={<Lock />}
               type={showPassword ? "text" : "password"}
               autoComplete="current-password"
-              placeholder="Password"
+              placeholder="Enter password"
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               trailing={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword((v) => !v)} />}
             />
-            <div className="flex min-h-11 items-center justify-between gap-3 px-0.5 text-[14.5px] lg:text-[17px]">
-              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 text-ink-brown lg:gap-3">
+            <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 gap-y-1 px-0.5 text-sm">
+              <label className="flex min-h-11 cursor-pointer items-center gap-2.5 font-normal text-neutral-400">
                 <input
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="size-[19px] cursor-pointer rounded-sm accent-clay lg:size-[23px]"
+                  className="size-4 cursor-pointer rounded border-neutral-600 accent-white"
                 />
                 Remember me
               </label>
               <Link href="/forgot-password" className={linkClass}>
-                Forgot Password?
+                Forgot password?
               </Link>
             </div>
           </>
@@ -246,7 +247,6 @@ export default function LoginPage() {
             <Field
               id="phone"
               label="Phone number"
-              icon={<Smartphone />}
               type="tel"
               autoComplete="tel"
               placeholder="Phone number, e.g. 0788123456"
@@ -259,7 +259,6 @@ export default function LoginPage() {
                 <Field
                   id="sms-code"
                   label="Code from the SMS"
-                  icon={<MessageSquareText />}
                   autoFocus
                   inputMode="numeric"
                   autoComplete="one-time-code"
@@ -279,7 +278,7 @@ export default function LoginPage() {
                 </button>
               </>
             ) : (
-              <p className="text-sm text-bark lg:text-[15.5px]">We text a 6-digit code to the number on your account.</p>
+              <p className="text-sm leading-6 text-neutral-400">We text a 6-digit code to the number on your account.</p>
             )}
           </>
         )}
@@ -289,11 +288,23 @@ export default function LoginPage() {
         </AuthButton>
 
         {!challenge ? (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => switchMode(mode === "password" ? "phone" : "password")}
+            className="flex min-h-11 items-center justify-center gap-2 rounded-full text-sm font-medium text-neutral-400 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {mode === "password" ? <Smartphone aria-hidden className="size-4" /> : <Mail aria-hidden className="size-4" />}
+            {mode === "password" ? "Continue with phone" : "Continue with password"}
+          </button>
+        ) : null}
+
+        {!challenge ? (
           <AuthFooter>
             <p>
               Don&apos;t have an account?{" "}
               <Link href="/register" className={linkClass}>
-                Register
+                Create an account
               </Link>
             </p>
           </AuthFooter>

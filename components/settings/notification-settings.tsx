@@ -1,5 +1,8 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BellRing, Loader2, RotateCcw } from "lucide-react";
@@ -135,9 +138,7 @@ function PushCard({ onChange }: { onChange: () => void }) {
           <Button size="sm" disabled={busy} onClick={() => void enable()}>
             {busy ? <Loader2 className="animate-spin" /> : null} Turn on
           </Button>
-        ) : state === "loading" ? (
-          <Loader2 className="size-4 animate-spin text-text-muted" />
-        ) : null}
+        ) : state === "loading" ? <Skeleton className="h-9 w-24" /> : null}
       </div>
     </section>
   );
@@ -162,11 +163,7 @@ export function NotificationSettings() {
   });
 
   if (prefs.isLoading)
-    return (
-      <p className="flex items-center gap-2 text-sm text-text-muted">
-        <Loader2 className="size-4 animate-spin" /> Loading…
-      </p>
-    );
+    return <ContentSkeleton variant="form" />;
   if (prefs.isError || !prefs.data) return <p className="text-sm text-destructive">{prefs.error?.message}</p>;
   const d = prefs.data;
 
@@ -226,14 +223,14 @@ export function NotificationSettings() {
             </tbody>
           </table>
         </div>
-        <ul className="space-y-1 border-t border-border p-4 text-xs text-text-muted">
+        <ItemGroup asChild><ul className="space-y-1 border-t border-border p-4 text-xs text-text-muted">
           {CHANNELS.filter((c) => !d.channels[c.key].available && d.channels[c.key].reason).map((c) => (
-            <li key={c.key}>
+            <Item asChild variant="plain" key={c.key}><li key={c.key}>
               {c.label}: {d.channels[c.key].reason}
-            </li>
+            </li></Item>
           ))}
-          <li>Removal and suspension notices always appear in the app.</li>
-        </ul>
+          <Item asChild variant="plain"><li>Removal and suspension notices always appear in the app.</li></Item>
+        </ul></ItemGroup>
       </section>
     </div>
   );

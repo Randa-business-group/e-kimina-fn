@@ -1,5 +1,7 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { BadgeCheck, Camera, Download, Loader2, Trash2 } from "lucide-react";
@@ -211,11 +213,11 @@ function Privacy() {
               You asked on {new Date(r.requestedAt).toLocaleDateString("en-GB")}. A platform administrator will handle it within 30 days.
             </p>
             {del.data?.blockers.length ? (
-              <ul className="list-disc space-y-1 pl-5 text-sm text-text-muted">
+              <ItemGroup asChild><ul className="list-disc space-y-1 pl-5 text-sm text-text-muted">
                 {del.data.blockers.map((b) => (
-                  <li key={b}>{b}</li>
+                  <Item asChild variant="plain" key={b}><li key={b}>{b}</li></Item>
                 ))}
-              </ul>
+              </ul></ItemGroup>
             ) : null}
             <Button size="sm" variant="outline" disabled={cancel.isPending} onClick={() => cancel.mutate()}>
               Cancel my request
@@ -249,12 +251,12 @@ export function ProfilePage() {
   const { user } = useAuth();
   return (
     <main className="pb-5 lg:pt-2">
-      <div className="container mx-auto max-w-3xl space-y-4 px-4">
+      <div className="w-full min-w-0 space-y-4">
         <div>
-          <h1 className="font-display text-[28px] font-semibold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">My profile</h1>
+          <h1 className="font-display text-[28px] font-bold leading-tight tracking-[-0.01em] text-text sm:text-[34px]">My profile</h1>
           <p className="mt-1 text-sm text-text-muted">Your details, phone verification and your data.</p>
         </div>
-        {user ? <ProfileForm key={user.updatedAt + (user.phoneNumber ?? "")} user={user} /> : <Loader2 className="size-4 animate-spin" />}
+        {user ? <ProfileForm key={user.updatedAt + (user.phoneNumber ?? "")} user={user} /> : <ContentSkeleton variant="form" />}
         <Privacy />
       </div>
     </main>

@@ -1,5 +1,7 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
+import { Item, ItemGroup } from "@/components/ui/item";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
@@ -235,23 +237,13 @@ export function DepositModal({
         </div>
 
         <div className="space-y-4 px-4 py-4">
-          {groupDetailLoading && (
-            <div className="flex items-center justify-center gap-2 py-8 text-text-muted">
-              <Loader2 className="size-5 animate-spin" />
-              Loading group…
-            </div>
-          )}
+          {groupDetailLoading && <ContentSkeleton variant="list" />}
 
           {!groupDetailLoading && !isVerified && (
             <p className="text-sm text-text-muted">Deposits are available after verification.</p>
           )}
 
-          {!groupDetailLoading && isVerified && preview.isLoading && (
-            <div className="flex items-center justify-center gap-2 py-8 text-text-muted">
-              <Loader2 className="size-5 animate-spin" />
-              Loading…
-            </div>
-          )}
+          {!groupDetailLoading && isVerified && preview.isLoading && <ContentSkeleton variant="list" />}
 
           {!groupDetailLoading && isVerified && preview.isError && (
             <p className="text-sm text-text-muted">
@@ -311,45 +303,45 @@ export function DepositModal({
                 {!memberLoanId && fine > 0 && (
                   <p className="mb-2 text-xs text-text-muted">Open fines are paid first, then the oldest contributions.</p>
                 )}
-                <ul className="space-y-2 text-sm">
+                <ItemGroup asChild><ul className="space-y-2 text-sm">
                   {memberLoanId ? (
-                    <li className="flex justify-between gap-3">
+                    <Item asChild variant="plain"><li className="flex justify-between gap-3">
                       <span className="text-text-muted">Outstanding</span>
                       <span className="font-medium text-text">
                         {fmtCurrency(total, currency)}
                       </span>
-                    </li>
+                    </li></Item>
                   ) : (
                     <>
-                      <li className="flex justify-between gap-3">
+                      <Item asChild variant="plain"><li className="flex justify-between gap-3">
                         <span className="text-text-muted">Contribution</span>
                         <span className="font-medium text-text">
                           {fmtCurrency(contribution, currency)}
                         </span>
-                      </li>
+                      </li></Item>
                       {social > 0 && (
-                        <li className="flex justify-between gap-3">
+                        <Item asChild variant="plain"><li className="flex justify-between gap-3">
                           <span className="text-text-muted">Social fund</span>
                           <span className="font-medium text-text">
                             {fmtCurrency(social, currency)}
                           </span>
-                        </li>
+                        </li></Item>
                       )}
-                      <li className="flex justify-between gap-3">
+                      <Item asChild variant="plain"><li className="flex justify-between gap-3">
                         <span className="text-text-muted">Fine</span>
                         <span className="font-semibold text-destructive">
                           {fmtCurrency(fine, currency)}
                         </span>
-                      </li>
-                      <li className="flex justify-between gap-3">
+                      </li></Item>
+                      <Item asChild variant="plain"><li className="flex justify-between gap-3">
                         <span className="text-text-muted">Installment</span>
                         <span className="font-medium text-text">
                           {fmtCurrency(installment, currency)}
                         </span>
-                      </li>
+                      </li></Item>
                     </>
                   )}
-                </ul>
+                </ul></ItemGroup>
                 <div className="mt-2.5 border-t border-border pt-2.5">
                   <div className="flex justify-between gap-3 text-base font-bold text-text">
                     <span>Total due</span>

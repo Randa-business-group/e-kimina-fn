@@ -1,10 +1,12 @@
 "use client";
 
+import { ContentSkeleton } from "@/components/ui/loading-skeleton";
 import { useState } from "react";
 import { Info, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { DatePicker } from "@/components/ui/date-picker";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -93,12 +95,7 @@ export function ContributionSettingsForm({
   }
 
   if (query.isLoading) {
-    return (
-      <div className="flex min-h-[30vh] items-center justify-center gap-2 text-text-muted">
-        <Loader2 className="size-5 animate-spin" />
-        Loading contribution settings…
-      </div>
-    );
+    return <ContentSkeleton variant="form" />;
   }
 
   if (query.isError) {
@@ -288,11 +285,11 @@ function ContributionSettingsFormEditor({
                 Start date{" "}
                 <FieldInfo text="The date the first contribution cycle begins. Future cycles are scheduled from here." />
               </Label>
-              <Input
+              <DatePicker
                 id="cc-start"
-                type="date"
                 value={form.startDate}
-                onChange={(e) => set("startDate", e.target.value)}
+                onValueChange={(value) => set("startDate", value)}
+                clearable={false}
                 disabled={ro}
                 className="border-border bg-secondary-2"
               />
